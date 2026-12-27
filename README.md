@@ -2,6 +2,7 @@
 
 ## Table of contents
 
+- [Screenshots](#screenshots)
 - [Controls](#controls)
 - [Game features](#game-features)
 - [Development environment](#development-environment)
@@ -15,6 +16,22 @@
 Retro Kong is a Godot 4.1.2 arcade platformer based on Donkey Kong. Guide Mario up girders and ladders toward Pauline, dodge hazards, and clear boards as the bonus timer counts down.
 
 The project uses GDScript and Godot's Compatibility renderer with a 672 × 768 portrait viewport.
+
+## Screenshots
+
+[Back to table of contents](#table-of-contents)
+
+<p>
+  <img src="assets/screenshots/title.png" alt="Retro Kong title screen" width="240">
+  <img src="assets/screenshots/intro.png" alt="Opening cutscene" width="240">
+  <img src="assets/screenshots/howhigh.png" alt="How High Can You Get? screen" width="240">
+</p>
+<p>
+  <img src="assets/screenshots/board1.png" alt="Gameplay on board 1" width="180">
+  <img src="assets/screenshots/board2.png" alt="Gameplay on board 2" width="180">
+  <img src="assets/screenshots/board3.png" alt="Gameplay on board 3" width="180">
+  <img src="assets/screenshots/board4.png" alt="Gameplay on board 4" width="180">
+</p>
 
 ## Controls
 
