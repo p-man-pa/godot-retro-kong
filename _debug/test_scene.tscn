@@ -1,0 +1,17 @@
+[gd_scene load_steps=4 format=3 uid="uid://cy68e4q3lx4n0"]
+
+[ext_resource type="TileSet" uid="uid://c8j3ut7tmdyyv" path="res://_debug/stage_03.tres" id="1_0acb8"]
+[ext_resource type="Script" path="res://_debug/test_scene.gd" id="1_ka81a"]
+[ext_resource type="PackedScene" uid="uid://c21f3o3ynkh4r" path="res://sprites/Mario.tscn" id="2_7kce6"]
+
+[node name="TestScene" type="Node2D"]
+script = ExtResource("1_ka81a")
+
+[node name="Mario" parent="." instance=ExtResource("2_7kce6")]
+position = Vector2(143, 456)
+jump_speed = -333.0
+
+[node name="TileMap" type="TileMap" parent="."]
+tile_set = ExtResource("1_0acb8")
+format = 2
+layer_0/tile_data = PackedInt32Array(1310720, 262144, 2, 1310721, 262144, 2, 1310722, 262144, 2, 1310723, 262144, 2, 1310724, 262144, 2, 1310725, 262144, 2, 1310726, 262144, 2, 1310727, 262144, 2, 1310728, 262144, 2, 1310729, 262144, 2, 1310730, 262144, 2, 1310731, 262144, 2, 1310732, 262144, 2, 1310733, 262144, 2, 1245198, 262144, 2, 1245199, 262144, 2, 1245200, 262144, 2, 1245201, 262144, 2, 1245202, 262144, 2, 1245203, 262144, 2, 1245204, 262144, 2, 1245205, 262144, 2, 1245206, 262144, 2, 1245207, 262144, 2, 1245208, 262144, 2, 1245209, 262144, 2, 1245210, 262144, 2, 1245211, 262144, 2, 1179669, 458752, 65541, 1114133, 458752, 5, 1048597, 458752, 5, 983061, 458752, 5, 917525, 458752, 5, 851989, 458752, 5, 786453, 458752, 5, 720917, 458752, 5)

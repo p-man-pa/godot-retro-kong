@@ -1,0 +1,122 @@
+[gd_scene load_steps=13 format=3 uid="uid://c85rd2602q805"]
+
+[ext_resource type="Script" path="res://interface/main_menu.gd" id="1_n4mkp"]
+[ext_resource type="Texture2D" uid="uid://dlroi5biug4hw" path="res://_Assets/Graphics/logo-donkey-kong.png" id="1_ym1dt"]
+[ext_resource type="FontFile" uid="uid://bhhb77jhq5f86" path="res://assets/fonts/consola.ttf" id="3_v7fbv"]
+[ext_resource type="Texture2D" uid="uid://rxu553ql53n" path="res://assets/graphics/donkey-kong-game-logo.jpg" id="3_w6phd"]
+[ext_resource type="FontFile" uid="uid://pf3kf2hgkxlq" path="res://assets/fonts/Arcade Classic.ttf" id="4_j3v40"]
+[ext_resource type="FontFile" uid="uid://lig8qcb0sbwv" path="res://assets/fonts/Gotham Bold Regular.ttf" id="5_w4akh"]
+[ext_resource type="AudioStream" uid="uid://c6yrlnqv0kq0s" path="res://assets/audio/startup.mp3" id="6_jybfi"]
+[ext_resource type="AudioStream" uid="uid://ukpvmwqff2vj" path="res://assets/audio/coin.mp3" id="8_j7lw7"]
+[ext_resource type="AudioStream" uid="uid://dsenucmb8vvgb" path="res://assets/audio/stomp.wav" id="9_3emsq"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_e2n62"]
+font = ExtResource("3_v7fbv")
+font_size = 12
+
+[sub_resource type="LabelSettings" id="LabelSettings_3ihwo"]
+font = ExtResource("4_j3v40")
+font_size = 18
+
+[sub_resource type="Theme" id="Theme_1noge"]
+default_font = ExtResource("5_w4akh")
+default_font_size = 28
+
+[node name="MainMenu" type="Node2D"]
+script = ExtResource("1_n4mkp")
+
+[node name="TitleGraphic" type="Sprite2D" parent="."]
+position = Vector2(339, 123)
+scale = Vector2(0.730052, 0.7625)
+texture = ExtResource("1_ym1dt")
+
+[node name="SideGraphic" type="Sprite2D" parent="."]
+position = Vector2(465.5, 408.5)
+scale = Vector2(0.7, 0.633333)
+texture = ExtResource("3_w6phd")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="BrandControl" type="Control" parent="CanvasLayer"]
+layout_mode = 3
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -815.0
+offset_right = 262.0
+offset_bottom = -768.0
+grow_vertical = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/BrandControl"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 9.0
+offset_top = 710.0
+offset_right = 273.0
+offset_bottom = 755.0
+grow_vertical = 0
+
+[node name="BrandedText1" type="Label" parent="CanvasLayer/BrandControl/VBoxContainer"]
+layout_mode = 2
+text = "A classic remake created by"
+label_settings = SubResource("LabelSettings_e2n62")
+
+[node name="BrandedText2" type="Label" parent="CanvasLayer/BrandControl/VBoxContainer"]
+layout_mode = 2
+text = "PAUL MANILI"
+label_settings = SubResource("LabelSettings_3ihwo")
+
+[node name="MenuItems" type="Control" parent="CanvasLayer"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 107.0
+offset_top = 280.0
+offset_right = 340.0
+offset_bottom = 558.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/MenuItems"]
+layout_mode = 0
+offset_right = 180.0
+offset_bottom = 262.0
+theme = SubResource("Theme_1noge")
+theme_override_constants/separation = 42
+
+[node name="StartButton" type="Button" parent="CanvasLayer/MenuItems/VBoxContainer"]
+layout_mode = 2
+focus_neighbor_top = NodePath("../ExitButton")
+text = "Start Game"
+alignment = 0
+
+[node name="OptionsButton" type="Button" parent="CanvasLayer/MenuItems/VBoxContainer"]
+layout_mode = 2
+text = "Options"
+alignment = 0
+
+[node name="InstructionsButton" type="Button" parent="CanvasLayer/MenuItems/VBoxContainer"]
+layout_mode = 2
+text = "Instructions"
+alignment = 0
+
+[node name="ExitButton" type="Button" parent="CanvasLayer/MenuItems/VBoxContainer"]
+layout_mode = 2
+focus_neighbor_bottom = NodePath("../StartButton")
+text = "Exit"
+alignment = 0
+
+[node name="Audio" type="Node" parent="."]
+
+[node name="Startup" type="AudioStreamPlayer" parent="Audio"]
+stream = ExtResource("6_jybfi")
+
+[node name="Coin" type="AudioStreamPlayer" parent="Audio"]
+stream = ExtResource("8_j7lw7")
+
+[node name="Jump" type="AudioStreamPlayer" parent="Audio"]
+stream = ExtResource("9_3emsq")
+
+[connection signal="pressed" from="CanvasLayer/MenuItems/VBoxContainer/StartButton" to="." method="_on_start_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/MenuItems/VBoxContainer/OptionsButton" to="." method="_on_options_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/MenuItems/VBoxContainer/InstructionsButton" to="." method="_on_instructions_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/MenuItems/VBoxContainer/ExitButton" to="." method="_on_exit_button_pressed"]

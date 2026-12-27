@@ -1,0 +1,242 @@
+[gd_scene load_steps=24 format=3 uid="uid://bwmemq22waau4"]
+
+[ext_resource type="Script" path="res://sprites/FireFox.gd" id="1_x54fl"]
+[ext_resource type="Texture2D" uid="uid://b55vqdoxnbxj1" path="res://assets/characters/fire/Fireball.png" id="2_j6lxb"]
+[ext_resource type="Texture2D" uid="uid://bqci0nja03rkb" path="res://assets/characters/fire/FireFox.png" id="3_kl65y"]
+[ext_resource type="Script" path="res://states/state_machine.gd" id="4_at7b7"]
+[ext_resource type="Script" path="res://states/firefox/FireFoxMoveState.gd" id="5_85bdi"]
+[ext_resource type="Script" path="res://states/firefox/FireFoxSpawnState.gd" id="6_r0hyx"]
+[ext_resource type="Script" path="res://states/firefox/FireFoxClimbState.gd" id="7_x70qe"]
+[ext_resource type="Script" path="res://states/firefox/FireFoxFreezerState.gd" id="8_3q784"]
+[ext_resource type="Script" path="res://states/firefox/FireFoxFreezeState.gd" id="8_stop5"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_23glv"]
+height = 28.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6p8xt"]
+atlas = ExtResource("2_j6lxb")
+region = Rect2(96, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5ocg2"]
+atlas = ExtResource("2_j6lxb")
+region = Rect2(144, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_40fq2"]
+atlas = ExtResource("2_j6lxb")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6jom1"]
+atlas = ExtResource("2_j6lxb")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f7n0k"]
+atlas = ExtResource("3_kl65y")
+region = Rect2(96, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1txm4"]
+atlas = ExtResource("3_kl65y")
+region = Rect2(144, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tsif6"]
+atlas = ExtResource("3_kl65y")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_077bm"]
+atlas = ExtResource("3_kl65y")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_mddrb"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6p8xt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5ocg2")
+}],
+"loop": true,
+"name": &"FireBallBlue",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_40fq2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6jom1")
+}],
+"loop": true,
+"name": &"FireBallRed",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f7n0k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1txm4")
+}],
+"loop": true,
+"name": &"FireFoxBlue",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tsif6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_077bm")
+}],
+"loop": true,
+"name": &"FireFoxRed",
+"speed": 5.0
+}]
+
+[sub_resource type="Animation" id="Animation_xcdtn"]
+resource_name = "bounce_left"
+length = 0.40001
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Vector2(-1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:position")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [Vector2(0, 0), Vector2(0, -6)]
+}
+
+[sub_resource type="Animation" id="Animation_iqenb"]
+resource_name = "bounce_right"
+length = 0.40001
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Vector2(1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:position")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [Vector2(0, 0), Vector2(0, -6)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_xocpo"]
+_data = {
+"bounce_left": SubResource("Animation_xcdtn"),
+"bounce_right": SubResource("Animation_iqenb")
+}
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_q1jfs"]
+
+[node name="FireFox" type="CharacterBody2D" groups=["enemy", "fire", "freezable"]]
+z_index = 1
+collision_layer = 16
+collision_mask = 2
+script = ExtResource("1_x54fl")
+fire_type = 0
+jump_speed = 300.0
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 10)
+shape = SubResource("CapsuleShape2D_23glv")
+
+[node name="Direction" type="Node2D" parent="."]
+scale = Vector2(-1, 1)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Direction"]
+sprite_frames = SubResource("SpriteFrames_mddrb")
+animation = &"FireBallBlue"
+flip_h = true
+
+[node name="RayCastFloor" type="RayCast2D" parent="Direction"]
+position = Vector2(9, 0)
+collision_mask = 2
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Direction"]
+libraries = {
+"": SubResource("AnimationLibrary_xocpo")
+}
+
+[node name="Hitbox" type="Area2D" parent="." groups=["enemy"]]
+collision_layer = 16
+collision_mask = 2049
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
+position = Vector2(0, 8)
+shape = SubResource("CircleShape2D_q1jfs")
+
+[node name="LadderBotChecker" type="RayCast2D" parent="."]
+position = Vector2(0, 21)
+target_position = Vector2(0, 3)
+collision_mask = 32
+
+[node name="LadderTopChecker" type="RayCast2D" parent="."]
+position = Vector2(0, 21)
+target_position = Vector2(0, 3)
+collision_mask = 256
+
+[node name="FloorChecker" type="RayCast2D" parent="."]
+position = Vector2(0, 24)
+target_position = Vector2(0, 3)
+collision_mask = 2
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
+
+[node name="StateMachine" type="Node" parent="." node_paths=PackedStringArray("current_state")]
+script = ExtResource("4_at7b7")
+current_state = NodePath("Spawn")
+
+[node name="Move" type="Node" parent="StateMachine" node_paths=PackedStringArray("actor")]
+script = ExtResource("5_85bdi")
+actor = NodePath("../..")
+
+[node name="Spawn" type="Node" parent="StateMachine" node_paths=PackedStringArray("actor")]
+script = ExtResource("6_r0hyx")
+actor = NodePath("../..")
+
+[node name="Climb" type="Node" parent="StateMachine" node_paths=PackedStringArray("actor")]
+script = ExtResource("7_x70qe")
+actor = NodePath("../..")
+
+[node name="Freezer" type="Node" parent="StateMachine" node_paths=PackedStringArray("actor")]
+script = ExtResource("8_3q784")
+actor = NodePath("../..")
+
+[node name="Freeze" type="Node" parent="StateMachine" node_paths=PackedStringArray("anim_player", "anim_sprite", "actor")]
+script = ExtResource("8_stop5")
+anim_player = NodePath("../../Direction/AnimationPlayer")
+anim_sprite = NodePath("../../Direction/AnimatedSprite2D")
+actor = NodePath("../..")
+
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]

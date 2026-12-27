@@ -1,0 +1,101 @@
+[gd_scene load_steps=13 format=3 uid="uid://c6wiq2grb3hd1"]
+
+[ext_resource type="Script" path="res://sprites/OilBarrel.gd" id="1_32v3y"]
+[ext_resource type="Texture2D" uid="uid://bj41rxule6acl" path="res://assets/objects/OilBarrel.png" id="2_5tm7l"]
+[ext_resource type="AudioStream" uid="uid://dsenucmb8vvgb" path="res://assets/audio/stomp.wav" id="3_6nw16"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_e7u5f"]
+size = Vector2(32, 55)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8piaj"]
+atlas = ExtResource("2_5tm7l")
+region = Rect2(0, 0, 48, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2nbxa"]
+atlas = ExtResource("2_5tm7l")
+region = Rect2(48, 0, 48, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w2xln"]
+atlas = ExtResource("2_5tm7l")
+region = Rect2(192, 0, 48, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ls6jk"]
+atlas = ExtResource("2_5tm7l")
+region = Rect2(96, 0, 48, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q777o"]
+atlas = ExtResource("2_5tm7l")
+region = Rect2(144, 0, 48, 96)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_i2ep8"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8piaj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2nbxa")
+}],
+"loop": true,
+"name": &"burning",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w2xln")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ls6jk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q777o")
+}],
+"loop": true,
+"name": &"spawning",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_c3eiu"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_maiwc"]
+
+[node name="OilBarrel" type="StaticBody2D" groups=["freezable", "oil"]]
+collision_layer = 16
+collision_mask = 145
+script = ExtResource("1_32v3y")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 17.5)
+shape = SubResource("RectangleShape2D_e7u5f")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_i2ep8")
+animation = &"spawning"
+frame_progress = 0.19577
+
+[node name="HitBoxBarrel" type="Area2D" parent="." groups=["oil"]]
+collision_layer = 16
+collision_mask = 0
+
+[node name="CollisionBarrel" type="CollisionShape2D" parent="HitBoxBarrel"]
+position = Vector2(0, 24)
+shape = SubResource("RectangleShape2D_c3eiu")
+
+[node name="HitBoxFire" type="Area2D" parent="." groups=["enemy"]]
+collision_layer = 16
+collision_mask = 0
+monitoring = false
+
+[node name="CollisionFire" type="CollisionShape2D" parent="HitBoxFire"]
+position = Vector2(0, -10)
+shape = SubResource("RectangleShape2D_maiwc")
+
+[node name="Audio" type="Node" parent="."]
+
+[node name="deploy_sound" type="AudioStreamPlayer" parent="Audio"]
+stream = ExtResource("3_6nw16")

@@ -1,0 +1,33 @@
+[gd_scene load_steps=7 format=3 uid="uid://ck2kvdj3adaoy"]
+
+[ext_resource type="Script" path="res://sprites/Pickup.gd" id="1_x6kur"]
+[ext_resource type="Texture2D" uid="uid://dk2fegm71pjfi" path="res://assets/objects/SpritePlaceholder.png" id="2_xyh8o"]
+[ext_resource type="Texture2D" uid="uid://ds1v2xxu3rh4q" path="res://assets/objects/SpritePurse.png" id="3_bnhkp"]
+[ext_resource type="Texture2D" uid="uid://do2siy3wf7hw3" path="res://assets/objects/SpriteHat.png" id="4_0p2ac"]
+[ext_resource type="Texture2D" uid="uid://chmj7o53hq606" path="res://assets/objects/SpriteUmbrella.png" id="5_5cqx5"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_q06py"]
+
+[node name="Pickup" type="Area2D" groups=["pickups"]]
+scale = Vector2(1, 1.01006)
+collision_layer = 8
+collision_mask = 0
+script = ExtResource("1_x6kur")
+
+[node name="PickupItem" type="Sprite2D" parent="."]
+texture = ExtResource("2_xyh8o")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_q06py")
+
+[node name="Purse" type="Sprite2D" parent="."]
+visible = false
+texture = ExtResource("3_bnhkp")
+
+[node name="Hat" type="Sprite2D" parent="."]
+visible = false
+texture = ExtResource("4_0p2ac")
+
+[node name="Umbrella" type="Sprite2D" parent="."]
+visible = false
+texture = ExtResource("5_5cqx5")

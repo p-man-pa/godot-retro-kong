@@ -1,0 +1,130 @@
+[gd_scene load_steps=12 format=3 uid="uid://duiqipyj44ppt"]
+
+[ext_resource type="Script" path="res://stages/stage_03.gd" id="1_4gmxv"]
+[ext_resource type="PackedScene" uid="uid://dq3j6o1t167tv" path="res://stages/stage_base.tscn" id="1_j3tis"]
+[ext_resource type="TileSet" uid="uid://bqdfx4vtm76uv" path="res://stages/stage_03.tres" id="3_bijn7"]
+[ext_resource type="PackedScene" uid="uid://ci4kvwras5v32" path="res://sprites/Pulley.tscn" id="7_7icd6"]
+[ext_resource type="PackedScene" uid="uid://b6rdotdym0kke" path="res://sprites/Pauline.tscn" id="8_4rkkg"]
+[ext_resource type="PackedScene" uid="uid://8e6p2yeo5hkb" path="res://sprites/ElevatorPlatform.tscn" id="9_bbatw"]
+[ext_resource type="AudioStream" uid="uid://b5k3hh08uekrv" path="res://assets/audio/stage_clear_01.mp3" id="10_700x3"]
+[ext_resource type="PackedScene" uid="uid://j0mw73v4ubwg" path="res://sprites/Kong.tscn" id="10_jm7op"]
+[ext_resource type="PackedScene" uid="uid://ck2kvdj3adaoy" path="res://sprites/Pickup.tscn" id="10_ntjbm"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ro7r1"]
+size = Vector2(18, 765.25)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0lv6a"]
+size = Vector2(20, 254.5)
+
+[node name="Stage03" instance=ExtResource("1_j3tis")]
+script = ExtResource("1_4gmxv")
+
+[node name="PlayerSpawn" parent="SpawnPoints" index="0"]
+position = Vector2(20, 673)
+
+[node name="TileMap03" type="TileMap" parent="." index="3"]
+tile_set = ExtResource("3_bijn7")
+format = 2
+layer_0/name = "Main"
+layer_0/tile_data = PackedInt32Array(2031616, 262144, 2, 2031617, 262144, 2, 2031618, 262144, 2, 2031619, 262144, 2, 2031620, 262144, 2, 2031621, 262144, 2, 2031622, 262144, 2, 2031623, 262144, 2, 2031624, 262144, 2, 2031625, 262144, 2, 2031626, 262144, 2, 2031627, 262144, 2, 2031628, 262144, 2, 2031629, 262144, 2, 2031630, 262144, 2, 2031631, 262144, 2, 2031632, 262144, 2, 2031633, 262144, 2, 2031634, 262144, 2, 2031635, 262144, 2, 2031636, 262144, 2, 2031637, 262144, 2, 2031638, 262144, 2, 2031639, 262144, 2, 2031640, 262144, 2, 2031641, 262144, 2, 2031642, 262144, 2, 2031643, 262144, 2, 720897, 262144, 2, 720898, 262144, 2, 720899, 262144, 2, 720900, 262144, 2, 720901, 262144, 2, 720902, 262144, 2, 720903, 262144, 2, 720904, 262144, 2, 720905, 262144, 2, 720906, 262144, 2, 720907, 262144, 2, 720908, 262144, 2, 720909, 262144, 2, 720910, 262144, 2, 720911, 262144, 2, 720912, 262144, 2, 720913, 262144, 2, 720914, 262144, 2, 720915, 262144, 2, 720916, 262144, 2, 655376, 458752, 65541, 589840, 458752, 5, 524304, 458752, 5, 458768, 262144, 2, 458767, 262144, 2, 458766, 262144, 2, 458765, 262144, 2, 458764, 262144, 2, 458763, 262144, 2, 655370, 458752, 5, 589834, 458752, 5, 524298, 458752, 5, 458762, 458752, 5, 393226, 458752, 5, 327690, 458752, 5, 655368, 458752, 5, 589832, 458752, 5, 524296, 458752, 5, 458760, 458752, 5, 393224, 458752, 5, 327688, 458752, 5, 262154, 458752, 5, 262152, 458752, 5, 393232, 0, 65540, 1900544, 262144, 2, 1900545, 262144, 2, 1900546, 262144, 2, 1572866, 262144, 2, 1572865, 262144, 2, 1572864, 262144, 2, 1114112, 262144, 2, 1114113, 262144, 2, 1114114, 262144, 2, 1179650, 458752, 5, 1245186, 458752, 5, 1310722, 458752, 5, 1376258, 458752, 5, 1441794, 458752, 5, 1507330, 458752, 65541, 1048578, 0, 65540, 1507329, 0, 65540, 1835009, 458752, 65541, 1638401, 458752, 5, 1703937, 458752, 5, 1769473, 458752, 5, 1114119, 262144, 2, 1114120, 262144, 2, 1114121, 262144, 2, 1114122, 262144, 2, 1703944, 262144, 2, 1703945, 262144, 2, 1703946, 262144, 2, 1900559, 262144, 2, 1900560, 262144, 2, 1900561, 262144, 2, 1835027, 262144, 2, 1835028, 262144, 2, 1769494, 262144, 2, 1769495, 262144, 2, 1703961, 262144, 2, 1703962, 262144, 2, 1703963, 262144, 2, 1507355, 262144, 2, 1507354, 262144, 2, 1441816, 262144, 2, 1441815, 262144, 2, 1376277, 262144, 2, 1376276, 262144, 2, 1310738, 262144, 2, 1310737, 262144, 2, 1048592, 262144, 2, 1048593, 262144, 2, 1048594, 262144, 2, 983060, 262144, 2, 983061, 262144, 2, 917527, 262144, 2, 917528, 262144, 2, 851994, 262144, 2, 851995, 262144, 2, 1179675, 262144, 2, 1179674, 262144, 2, 1179673, 262144, 2, 1179672, 262144, 2, 1179671, 262144, 2, 720896, 262144, 2, 917530, 458752, 5, 983066, 458752, 5, 1048602, 458752, 5, 1245207, 458752, 5, 1310743, 458752, 5, 1572890, 458752, 5, 1114129, 458752, 5, 1179665, 458752, 5, 786452, 458752, 5, 851988, 458752, 5, 1179658, 458752, 5, 1245194, 458752, 5, 1310730, 458752, 5, 1376266, 458752, 5, 1441802, 458752, 5, 1507338, 458752, 5, 1572874, 458752, 5, 1572872, 458752, 5, 1507336, 458752, 5, 1441800, 458752, 5, 1376264, 458752, 5, 1310728, 458752, 5, 1245192, 458752, 5, 1179656, 458752, 5, 1638408, 458752, 65541, 1638410, 458752, 65541, 1245201, 458752, 65541, 917524, 458752, 65541, 1114138, 458752, 65541, 1376279, 458752, 65541, 1638426, 458752, 65541, 1048584, 0, 65540, 1048586, 0, 65540, 983057, 0, 65540, 655380, 0, 65540, 786458, 0, 65540, 1114135, 0, 65540, 1441818, 0, 65540, 851972, 65536, 5, 917508, 65536, 5, 983044, 65536, 5, 1048580, 65536, 5, 1114116, 65536, 5, 1179652, 65536, 5, 1245188, 65536, 5, 1310724, 65536, 5, 1376260, 65536, 5, 1441796, 65536, 5, 1507332, 65536, 5, 1572868, 65536, 5, 1638404, 65536, 5, 1703940, 65536, 5, 1769476, 65536, 5, 1835012, 65536, 5, 1900548, 65536, 5, 851973, 131072, 5, 917509, 131072, 5, 983045, 131072, 5, 1048581, 131072, 5, 1114117, 131072, 5, 1179653, 131072, 5, 1245189, 131072, 5, 1310725, 131072, 5, 1376261, 131072, 5, 1441797, 131072, 5, 1507333, 131072, 5, 1572869, 131072, 5, 1638405, 131072, 5, 1703941, 131072, 5, 1769477, 131072, 5, 1835013, 131072, 5, 1900549, 131072, 5, 851981, 131072, 5, 917517, 131072, 5, 983053, 131072, 5, 1048589, 131072, 5, 1114125, 131072, 5, 1179661, 131072, 5, 1245197, 131072, 5, 1310733, 131072, 5, 1376269, 131072, 5, 1441805, 131072, 5, 1507341, 131072, 5, 1572877, 131072, 5, 1638413, 131072, 5, 1703949, 131072, 5, 1769485, 131072, 5, 1835021, 131072, 5, 1900557, 131072, 5, 851980, 65536, 5, 917516, 65536, 5, 983052, 65536, 5, 1048588, 65536, 5, 1114124, 65536, 5, 1179660, 65536, 5, 1245196, 65536, 5, 1310732, 65536, 5, 1376268, 65536, 5, 1441804, 65536, 5, 1507340, 65536, 5, 1572876, 65536, 5, 1638412, 65536, 5, 1703948, 65536, 5, 1769484, 65536, 5, 1835020, 65536, 5, 1900556, 65536, 5)
+
+[node name="Pulleys" type="Node2D" parent="." index="4"]
+z_index = 1
+
+[node name="Pulley1" parent="Pulleys" index="0" instance=ExtResource("7_7icd6")]
+position = Vector2(120, 288)
+dir = Vector2(0, 1)
+
+[node name="Pulley2" parent="Pulleys" index="1" instance=ExtResource("7_7icd6")]
+position = Vector2(120, 741)
+dir = Vector2(0, -1)
+
+[node name="Pulley3" parent="Pulleys" index="2" instance=ExtResource("7_7icd6")]
+position = Vector2(312, 288)
+dir = Vector2(0, 1)
+
+[node name="Pulley4" parent="Pulleys" index="3" instance=ExtResource("7_7icd6")]
+position = Vector2(312, 741)
+dir = Vector2(0, -1)
+
+[node name="Walls" type="StaticBody2D" parent="." index="5"]
+collision_layer = 64
+collision_mask = 17
+
+[node name="LeftWall" type="CollisionShape2D" parent="Walls" index="0"]
+position = Vector2(-9, 384.25)
+shape = SubResource("RectangleShape2D_ro7r1")
+
+[node name="RightWall" type="CollisionShape2D" parent="Walls" index="1"]
+position = Vector2(682, 384)
+shape = SubResource("RectangleShape2D_ro7r1")
+
+[node name="KongWall" type="CollisionShape2D" parent="Walls" index="2"]
+position = Vector2(251, 124.25)
+shape = SubResource("RectangleShape2D_0lv6a")
+
+[node name="Pauline" parent="." index="6" instance=ExtResource("8_4rkkg")]
+position = Vector2(288, 132)
+help_color = 2
+
+[node name="Pickups" type="Node2D" parent="." index="7"]
+
+[node name="Pickup1" parent="Pickups" index="0" instance=ExtResource("10_ntjbm")]
+position = Vector2(640, 288)
+item_name = "purse"
+location = Vector2(636, 286)
+
+[node name="Pickup2" parent="Pickups" index="1" instance=ExtResource("10_ntjbm")]
+position = Vector2(32, 384)
+item_name = "umbrella"
+location = Vector2(36, 384)
+
+[node name="Pickup3" parent="Pickups" index="2" instance=ExtResource("10_ntjbm")]
+position = Vector2(232, 600)
+location = Vector2(230, 600)
+
+[node name="Markers" type="Node2D" parent="." index="8"]
+
+[node name="FireBallSpawn1" type="Marker2D" parent="Markers" index="0"]
+position = Vector2(656, 287)
+
+[node name="FireBallSpawn2" type="Marker2D" parent="Markers" index="1"]
+position = Vector2(233, 382)
+
+[node name="Elevators" type="Node2D" parent="." index="9"]
+
+[node name="ElevatorPlatformU1" parent="Elevators" index="0" instance=ExtResource("9_bbatw")]
+position = Vector2(120, 420)
+direction = Vector2(0, -1)
+destination = Vector2(120, 300)
+
+[node name="ElevatorPlatformU2" parent="Elevators" index="1" instance=ExtResource("9_bbatw")]
+position = Vector2(120, 575)
+direction = Vector2(0, -1)
+destination = Vector2(120, 300)
+
+[node name="ElevatorPlatformU3" parent="Elevators" index="2" instance=ExtResource("9_bbatw")]
+position = Vector2(120, 730)
+direction = Vector2(0, -1)
+destination = Vector2(120, 300)
+
+[node name="ElevatorPlatformD1" parent="Elevators" index="3" instance=ExtResource("9_bbatw")]
+position = Vector2(312, 646)
+direction = Vector2(0, 1)
+destination = Vector2(312, 732)
+
+[node name="ElevatorPlatformD2" parent="Elevators" index="4" instance=ExtResource("9_bbatw")]
+position = Vector2(312, 491)
+direction = Vector2(0, 1)
+destination = Vector2(312, 732)
+
+[node name="ElevatorPlatformD3" parent="Elevators" index="5" instance=ExtResource("9_bbatw")]
+position = Vector2(312, 336)
+direction = Vector2(0, 1)
+destination = Vector2(312, 732)
+
+[node name="Kong" parent="." index="10" instance=ExtResource("10_jm7op")]
+position = Vector2(132, 210)
+
+[node name="stage_clear" type="AudioStreamPlayer" parent="Audio" index="0"]
+stream = ExtResource("10_700x3")

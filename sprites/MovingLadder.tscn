@@ -1,0 +1,21 @@
+[gd_scene load_steps=4 format=3 uid="uid://60sande40spo"]
+
+[ext_resource type="Script" path="res://sprites/MovingLadder.gd" id="1_4bmqg"]
+[ext_resource type="Texture2D" uid="uid://bfhfhsdgll8mi" path="res://assets/objects/WhiteLadder.png" id="1_m80i4"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_738e1"]
+size = Vector2(32, 9)
+
+[node name="MovingLadder" type="StaticBody2D" groups=["freezable"]]
+collision_layer = 1024
+collision_mask = 0
+script = ExtResource("1_4bmqg")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -28.5)
+shape = SubResource("RectangleShape2D_738e1")
+
+[node name="Ladder" type="Node2D" parent="."]
+
+[node name="Sprite2D" type="Sprite2D" parent="Ladder"]
+texture = ExtResource("1_m80i4")

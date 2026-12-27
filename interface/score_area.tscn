@@ -1,0 +1,250 @@
+[gd_scene load_steps=14 format=3 uid="uid://d36sg2nmmmnce"]
+
+[ext_resource type="Script" path="res://interface/score_area.gd" id="1_rah4a"]
+[ext_resource type="FontFile" uid="uid://pf3kf2hgkxlq" path="res://assets/fonts/Arcade Classic.ttf" id="2_nn5ji"]
+[ext_resource type="LabelSettings" uid="uid://vvp3sqq3iwe" path="res://interface/score_area_level.tres" id="4_6krsy"]
+[ext_resource type="AudioStream" uid="uid://nvyw5exkxfbm" path="res://assets/audio/hurry-up.mp3" id="5_74bgi"]
+[ext_resource type="Texture2D" uid="uid://rxnvwhlslgkv" path="res://assets/objects/PlayerLivesMarker1.png" id="5_bjfaf"]
+[ext_resource type="Texture2D" uid="uid://lo64fypu4sok" path="res://assets/objects/BonusTimers.png" id="5_ca8xr"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_o1wko"]
+font = ExtResource("2_nn5ji")
+font_size = 24
+font_color = Color(0.909804, 0.027451, 0.0392157, 1)
+shadow_size = 0
+
+[sub_resource type="LabelSettings" id="LabelSettings_wrqqc"]
+line_spacing = 0.0
+font = ExtResource("2_nn5ji")
+font_size = 24
+shadow_size = 0
+
+[sub_resource type="LabelSettings" id="LabelSettings_2nmc5"]
+font = ExtResource("2_nn5ji")
+font_size = 24
+font_color = Color(0.909804, 0.027451, 0.0392157, 1)
+shadow_size = 0
+
+[sub_resource type="LabelSettings" id="LabelSettings_mtl2f"]
+font = ExtResource("2_nn5ji")
+font_size = 24
+
+[sub_resource type="LabelSettings" id="LabelSettings_lmhsw"]
+font = ExtResource("2_nn5ji")
+font_size = 24
+font_color = Color(0.909804, 0.027451, 0.0392157, 1)
+shadow_size = 0
+
+[sub_resource type="LabelSettings" id="LabelSettings_5qlvq"]
+font = ExtResource("2_nn5ji")
+font_size = 24
+
+[sub_resource type="LabelSettings" id="LabelSettings_dk7x4"]
+font = ExtResource("2_nn5ji")
+font_size = 24
+font_color = Color(0.0784314, 0.952941, 1, 1)
+
+[node name="ScoreArea" type="CanvasLayer"]
+layer = -1
+script = ExtResource("1_rah4a")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+offset_right = 672.0
+offset_bottom = 96.0
+color = Color(0, 0, 0, 1)
+
+[node name="Player1" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Player1"]
+layout_mode = 0
+offset_right = 171.0
+offset_bottom = 52.0
+theme_override_constants/separation = 1
+
+[node name="Label1UP" type="Label" parent="Player1/VBoxContainer"]
+layout_mode = 2
+text = "1UP "
+label_settings = SubResource("LabelSettings_o1wko")
+horizontal_alignment = 2
+
+[node name="Score1UP" type="Label" parent="Player1/VBoxContainer"]
+layout_mode = 2
+text = "003700
+"
+label_settings = SubResource("LabelSettings_wrqqc")
+horizontal_alignment = 2
+
+[node name="Player2" type="Control" parent="."]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Player2"]
+layout_mode = 0
+offset_left = 456.0
+offset_right = 627.0
+offset_bottom = 52.0
+theme_override_constants/separation = 1
+
+[node name="Label2UP" type="Label" parent="Player2/VBoxContainer"]
+layout_mode = 2
+text = "2UP "
+label_settings = SubResource("LabelSettings_2nmc5")
+horizontal_alignment = 2
+
+[node name="Score2UP" type="Label" parent="Player2/VBoxContainer"]
+layout_mode = 2
+text = "003700"
+label_settings = SubResource("LabelSettings_mtl2f")
+horizontal_alignment = 2
+
+[node name="HighScore" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HighScore"]
+layout_mode = 0
+offset_right = 678.0
+offset_bottom = 49.0
+theme_override_constants/separation = 1
+
+[node name="LabelHS" type="Label" parent="HighScore/VBoxContainer"]
+layout_mode = 2
+text = "HIGH SCORE"
+label_settings = SubResource("LabelSettings_lmhsw")
+horizontal_alignment = 1
+
+[node name="ScoreHS" type="Label" parent="HighScore/VBoxContainer"]
+layout_mode = 2
+text = "007650"
+label_settings = SubResource("LabelSettings_5qlvq")
+horizontal_alignment = 1
+
+[node name="Lives" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 144.0
+offset_bottom = 24.0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Lives"]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 72.0
+offset_right = 173.0
+offset_bottom = 96.0
+theme_override_constants/separation = 1
+
+[node name="TextureRect1" type="TextureRect" parent="Lives/HBoxContainer"]
+layout_mode = 2
+texture = ExtResource("5_bjfaf")
+stretch_mode = 2
+
+[node name="TextureRect2" type="TextureRect" parent="Lives/HBoxContainer"]
+layout_mode = 2
+texture = ExtResource("5_bjfaf")
+stretch_mode = 2
+
+[node name="TextureRect3" type="TextureRect" parent="Lives/HBoxContainer"]
+layout_mode = 2
+texture = ExtResource("5_bjfaf")
+stretch_mode = 2
+
+[node name="TextureRect4" type="TextureRect" parent="Lives/HBoxContainer"]
+layout_mode = 2
+texture = ExtResource("5_bjfaf")
+stretch_mode = 2
+
+[node name="TextureRect5" type="TextureRect" parent="Lives/HBoxContainer"]
+layout_mode = 2
+texture = ExtResource("5_bjfaf")
+stretch_mode = 2
+
+[node name="TextureRect6" type="TextureRect" parent="Lives/HBoxContainer"]
+layout_mode = 2
+texture = ExtResource("5_bjfaf")
+stretch_mode = 2
+
+[node name="Level" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Level"]
+layout_mode = 0
+offset_left = 510.0
+offset_top = 64.0
+offset_right = 610.0
+offset_bottom = 104.0
+theme_override_constants/separation = 1
+
+[node name="LabelLevel" type="Label" parent="Level/HBoxContainer"]
+layout_mode = 2
+text = "L="
+label_settings = ExtResource("4_6krsy")
+
+[node name="ScoreLevel" type="Label" parent="Level/HBoxContainer"]
+layout_mode = 2
+text = "00"
+label_settings = ExtResource("4_6krsy")
+
+[node name="LabelStage" type="Label" parent="Level/HBoxContainer"]
+layout_mode = 2
+text = "-"
+label_settings = ExtResource("4_6krsy")
+
+[node name="ScoreStage" type="Label" parent="Level/HBoxContainer"]
+layout_mode = 2
+text = "0
+"
+label_settings = ExtResource("4_6krsy")
+
+[node name="Bonus" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="ScoreBonus" type="Label" parent="Bonus"]
+layout_mode = 0
+offset_left = 532.0
+offset_top = 144.0
+offset_right = 628.0
+offset_bottom = 168.0
+text = "5000"
+label_settings = SubResource("LabelSettings_dk7x4")
+
+[node name="SpriteBonus" type="Sprite2D" parent="Bonus"]
+z_index = -1
+position = Vector2(578, 149)
+texture = ExtResource("5_ca8xr")
+hframes = 3
+frame = 2
+
+[node name="Audio" type="Node" parent="."]
+
+[node name="hurry-up" type="AudioStreamPlayer" parent="Audio"]
+stream = ExtResource("5_74bgi")
+
+[node name="Timers" type="Node" parent="."]
+
+[node name="BonusTimer" type="Timer" parent="Timers"]
+wait_time = 2.0
+
+[node name="KillTimer" type="Timer" parent="Timers"]
+wait_time = 4.5
+
+[node name="InternalDifficulty" type="Timer" parent="Timers"]
+wait_time = 34.0
+
+[connection signal="timeout" from="Timers/BonusTimer" to="." method="_on_bonus_timer_timeout"]
+[connection signal="timeout" from="Timers/KillTimer" to="." method="_on_kill_timer_timeout"]
+[connection signal="timeout" from="Timers/InternalDifficulty" to="." method="_on_internal_difficulty_timeout"]

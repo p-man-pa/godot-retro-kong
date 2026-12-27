@@ -1,0 +1,559 @@
+[gd_scene load_steps=60 format=3 uid="uid://c21f3o3ynkh4r"]
+
+[ext_resource type="Script" path="res://sprites/Mario.gd" id="1_w2pw3"]
+[ext_resource type="Texture2D" uid="uid://syfmus5ofsg1" path="res://assets/characters/mario/MarioSprites.png" id="2_8r35f"]
+[ext_resource type="Texture2D" uid="uid://by3l888adr22m" path="res://assets/characters/mario/HammerSprite.png" id="3_0ymym"]
+[ext_resource type="Texture2D" uid="uid://duy8uucsbojd" path="res://assets/characters/mario/HammerHands2.png" id="4_5ewgu"]
+[ext_resource type="Texture2D" uid="uid://cladqifdi84m1" path="res://assets/characters/mario/HammerHands.png" id="4_w2ill"]
+[ext_resource type="AudioStream" uid="uid://dsenucmb8vvgb" path="res://assets/audio/stomp.wav" id="5_ocdok"]
+[ext_resource type="AudioStream" uid="uid://mit38jl265ko" path="res://assets/audio/death.wav" id="6_ujcpc"]
+[ext_resource type="AudioStream" uid="uid://tms0vr605tfe" path="res://assets/audio/running.mp3" id="7_37h6k"]
+[ext_resource type="Script" path="res://states/state_machine.gd" id="7_yttxf"]
+[ext_resource type="AudioStream" uid="uid://bm17bplu3np63" path="res://assets/audio/climbing.mp3" id="8_boyl2"]
+[ext_resource type="Script" path="res://states/mario/MarioStandState.gd" id="8_f442g"]
+[ext_resource type="AudioStream" uid="uid://bxjy62d65ny53" path="res://assets/audio/jump.wav" id="8_tr55o"]
+[ext_resource type="Script" path="res://states/mario/MarioLandState.gd" id="9_1722p"]
+[ext_resource type="Script" path="res://states/mario/MarioRunState.gd" id="9_i66uo"]
+[ext_resource type="Script" path="res://states/mario/MarioJumpState.gd" id="10_d5ih6"]
+[ext_resource type="AudioStream" uid="uid://t2p62vl6k8sb" path="res://assets/audio/hammer.mp3" id="10_jgo6k"]
+[ext_resource type="AudioStream" uid="uid://d1y6um757owqg" path="res://assets/audio/get-item.wav" id="11_32yhj"]
+[ext_resource type="Script" path="res://states/mario/MarioClimbState.gd" id="11_df8ef"]
+[ext_resource type="Script" path="res://states/mario/MarioHammerState.gd" id="16_a3862"]
+[ext_resource type="Script" path="res://states/mario/MarioDieState.gd" id="17_7jkbq"]
+[ext_resource type="Script" path="res://states/mario/MarioFreezeState.gd" id="21_g4n67"]
+[ext_resource type="Script" path="res://states/mario/MarioFallState.gd" id="22_10gsx"]
+[ext_resource type="Script" path="res://states/mario/MarioGoalState.gd" id="23_7bxxs"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ki5lp"]
+height = 47.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bvs0d"]
+atlas = ExtResource("2_8r35f")
+region = Rect2(48, 144, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v0d31"]
+atlas = ExtResource("2_8r35f")
+region = Rect2(96, 144, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_taeyt"]
+atlas = ExtResource("2_8r35f")
+region = Rect2(96, 192, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s8r1k"]
+atlas = ExtResource("2_8r35f")
+region = Rect2(0, 192, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8p2ih"]
+atlas = ExtResource("2_8r35f")
+region = Rect2(48, 192, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dekrk"]
+atlas = ExtResource("2_8r35f")
+region = Rect2(96, 144, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jewr8"]
+atlas = ExtResource("2_8r35f")
+region = Rect2(144, 288, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_thvq7"]
+atlas = ExtResource("2_8r35f")
+region = Rect2(48, 240, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mgklp"]
+atlas = ExtResource("2_8r35f")
+region = Rect2(0, 240, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p0lo4"]
+atlas = ExtResource("2_8r35f")
+region = Rect2(96, 240, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0y4g7"]
+atlas = ExtResource("2_8r35f")
+region = Rect2(144, 240, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ootj3"]
+atlas = ExtResource("2_8r35f")
+region = Rect2(0, 288, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ikb3l"]
+atlas = ExtResource("2_8r35f")
+region = Rect2(48, 288, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dw1ms"]
+atlas = ExtResource("2_8r35f")
+region = Rect2(96, 288, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_emxom"]
+atlas = ExtResource("2_8r35f")
+region = Rect2(144, 288, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c3naq"]
+atlas = ExtResource("2_8r35f")
+region = Rect2(0, 384, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_451tx"]
+atlas = ExtResource("2_8r35f")
+region = Rect2(144, 384, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t82we"]
+atlas = ExtResource("2_8r35f")
+region = Rect2(48, 384, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_iabus"]
+atlas = ExtResource("2_8r35f")
+region = Rect2(0, 336, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n1ojc"]
+atlas = ExtResource("2_8r35f")
+region = Rect2(48, 336, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3ckqg"]
+atlas = ExtResource("2_8r35f")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xqtp1"]
+atlas = ExtResource("2_8r35f")
+region = Rect2(144, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xj7p7"]
+atlas = ExtResource("2_8r35f")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ihhvs"]
+atlas = ExtResource("2_8r35f")
+region = Rect2(144, 336, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1f5vx"]
+atlas = ExtResource("2_8r35f")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_f5ymi"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bvs0d")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v0d31")
+}],
+"loop": true,
+"name": &"climb",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_taeyt")
+}],
+"loop": false,
+"name": &"climb_end",
+"speed": 0.0
+}, {
+"frames": [{
+"duration": 1.25,
+"texture": SubResource("AtlasTexture_s8r1k")
+}, {
+"duration": 1.25,
+"texture": SubResource("AtlasTexture_8p2ih")
+}, {
+"duration": 0.5,
+"texture": SubResource("AtlasTexture_dekrk")
+}],
+"loop": false,
+"name": &"climb_over",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jewr8")
+}],
+"loop": false,
+"name": &"dead",
+"speed": 0.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_thvq7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mgklp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p0lo4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0y4g7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ootj3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ikb3l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dw1ms")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0y4g7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ootj3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ikb3l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_emxom")
+}],
+"loop": false,
+"name": &"die",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c3naq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_451tx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t82we")
+}],
+"loop": true,
+"name": &"hammer_run",
+"speed": 17.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_iabus")
+}],
+"loop": false,
+"name": &"jump",
+"speed": 0.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n1ojc")
+}],
+"loop": false,
+"name": &"land",
+"speed": 0.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3ckqg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xqtp1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3ckqg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xj7p7")
+}],
+"loop": true,
+"name": &"run",
+"speed": 17.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ihhvs")
+}],
+"loop": false,
+"name": &"sit",
+"speed": 0.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1f5vx")
+}],
+"loop": false,
+"name": &"stand",
+"speed": 0.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a3s6j"]
+atlas = ExtResource("4_w2ill")
+region = Rect2(0, 0, 140, 81)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ps8uu"]
+atlas = ExtResource("4_w2ill")
+region = Rect2(140, 0, 140, 81)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ibx6b"]
+atlas = ExtResource("4_5ewgu")
+region = Rect2(0, 0, 140, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ssw6c"]
+atlas = ExtResource("4_5ewgu")
+region = Rect2(140, 0, 140, 80)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_24n5i"]
+animations = [{
+"frames": [{
+"duration": 0.5,
+"texture": SubResource("AtlasTexture_a3s6j")
+}, {
+"duration": 0.5,
+"texture": SubResource("AtlasTexture_ps8uu")
+}],
+"loop": true,
+"name": &"hammer1",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 0.5,
+"texture": SubResource("AtlasTexture_ibx6b")
+}, {
+"duration": 0.5,
+"texture": SubResource("AtlasTexture_ssw6c")
+}],
+"loop": true,
+"name": &"hammer2",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3rg5v"]
+size = Vector2(27.5, 17.1028)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_j4rfc"]
+
+[sub_resource type="SeparationRayShape2D" id="SeparationRayShape2D_ftfg0"]
+length = 63.0
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_bgn2b"]
+a = Vector2(0, -15)
+b = Vector2(0, -9)
+
+[node name="Mario" type="CharacterBody2D" groups=["freezable", "player"]]
+z_index = 5
+collision_mask = 5710
+floor_constant_speed = true
+platform_on_leave = 2
+platform_floor_layers = 4278194176
+script = ExtResource("1_w2pw3")
+metadata/_edit_group_ = true
+metadata/_edit_lock_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 0.5)
+shape = SubResource("CapsuleShape2D_ki5lp")
+
+[node name="Direction" type="Node2D" parent="."]
+
+[node name="AnimatedPlayer" type="AnimatedSprite2D" parent="Direction"]
+sprite_frames = SubResource("SpriteFrames_f5ymi")
+animation = &"run"
+
+[node name="AnimatedHammer" type="AnimatedSprite2D" parent="Direction"]
+visible = false
+position = Vector2(0, -17)
+sprite_frames = SubResource("SpriteFrames_24n5i")
+animation = &"hammer2"
+frame_progress = 0.583213
+
+[node name="HammerCollision" type="Area2D" parent="Direction/AnimatedHammer"]
+position = Vector2(0, 17)
+collision_mask = 144
+monitoring = false
+monitorable = false
+
+[node name="CollisionTop" type="CollisionShape2D" parent="Direction/AnimatedHammer/HammerCollision"]
+position = Vector2(-1.25, -44)
+shape = SubResource("RectangleShape2D_3rg5v")
+
+[node name="CollisionBot" type="CollisionShape2D" parent="Direction/AnimatedHammer/HammerCollision"]
+position = Vector2(50.5, 6)
+rotation = 1.5708
+scale = Vector2(0.975391, 0.989294)
+shape = SubResource("RectangleShape2D_3rg5v")
+
+[node name="HammerSprite" type="Sprite2D" parent="Direction"]
+visible = false
+position = Vector2(0, -39)
+texture = ExtResource("3_0ymym")
+
+[node name="PlayerHitBox" type="Area2D" parent="."]
+visible = false
+collision_mask = 2072
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerHitBox"]
+shape = SubResource("CircleShape2D_j4rfc")
+
+[node name="JumpOverChecker" type="Area2D" parent="."]
+visible = false
+position = Vector2(0, 24)
+collision_mask = 144
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="JumpOverChecker"]
+shape = SubResource("SeparationRayShape2D_ftfg0")
+
+[node name="ClimbOverChecker" type="Area2D" parent="."]
+visible = false
+collision_mask = 256
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ClimbOverChecker"]
+shape = SubResource("SegmentShape2D_bgn2b")
+
+[node name="LadderBotChecker" type="RayCast2D" parent="."]
+visible = false
+position = Vector2(0, 21)
+target_position = Vector2(0, 3)
+collision_mask = 32
+
+[node name="LadderTopChecker" type="RayCast2D" parent="."]
+visible = false
+position = Vector2(0, 21)
+target_position = Vector2(0, 3)
+collision_mask = 256
+
+[node name="FloorChecker" type="RayCast2D" parent="."]
+visible = false
+position = Vector2(0, 24)
+target_position = Vector2(0, 3)
+collision_mask = 2
+
+[node name="Camera2D" type="Camera2D" parent="."]
+visible = false
+enabled = false
+
+[node name="RayCastFloorL" type="RayCast2D" parent="."]
+position = Vector2(-15, 0)
+target_position = Vector2(0, 35)
+collision_mask = 2
+
+[node name="RayCastFloorR" type="RayCast2D" parent="."]
+position = Vector2(15, 0)
+target_position = Vector2(0, 35)
+collision_mask = 2
+
+[node name="Audio" type="Node" parent="."]
+
+[node name="stomp" type="AudioStreamPlayer" parent="Audio"]
+stream = ExtResource("5_ocdok")
+
+[node name="death" type="AudioStreamPlayer" parent="Audio"]
+stream = ExtResource("6_ujcpc")
+
+[node name="run" type="AudioStreamPlayer" parent="Audio"]
+stream = ExtResource("7_37h6k")
+
+[node name="climb" type="AudioStreamPlayer" parent="Audio"]
+stream = ExtResource("8_boyl2")
+
+[node name="jump" type="AudioStreamPlayer" parent="Audio"]
+stream = ExtResource("8_tr55o")
+
+[node name="hammer" type="AudioStreamPlayer" parent="Audio"]
+stream = ExtResource("10_jgo6k")
+
+[node name="pickup" type="AudioStreamPlayer" parent="Audio"]
+stream = ExtResource("11_32yhj")
+
+[node name="Timers" type="Node" parent="."]
+
+[node name="HammerTimer1" type="Timer" parent="Timers"]
+wait_time = 7.0
+one_shot = true
+
+[node name="HammerTimer2" type="Timer" parent="Timers"]
+wait_time = 7.0
+one_shot = true
+
+[node name="StateMachine" type="Node" parent="." node_paths=PackedStringArray("current_state")]
+script = ExtResource("7_yttxf")
+current_state = NodePath("Stand")
+
+[node name="Stand" type="Node" parent="StateMachine" node_paths=PackedStringArray("actor", "anim_player", "anim_hammer", "floor_checker_l", "floor_checker_r")]
+script = ExtResource("8_f442g")
+actor = NodePath("../..")
+anim_player = NodePath("../../Direction/AnimatedPlayer")
+anim_hammer = NodePath("../../Direction/AnimatedHammer")
+floor_checker_l = NodePath("../../RayCastFloorL")
+floor_checker_r = NodePath("../../RayCastFloorR")
+
+[node name="Land" type="Node" parent="StateMachine" node_paths=PackedStringArray("actor", "anim_player", "anim_hammer", "floor_checker_l", "floor_checker_r")]
+script = ExtResource("9_1722p")
+actor = NodePath("../..")
+anim_player = NodePath("../../Direction/AnimatedPlayer")
+anim_hammer = NodePath("../../Direction/AnimatedHammer")
+floor_checker_l = NodePath("../../RayCastFloorL")
+floor_checker_r = NodePath("../../RayCastFloorR")
+
+[node name="Run" type="Node" parent="StateMachine" node_paths=PackedStringArray("running_audio_player", "actor", "anim_player", "anim_hammer", "floor_checker_l", "floor_checker_r")]
+script = ExtResource("9_i66uo")
+running_audio_player = NodePath("../../Audio/run")
+actor = NodePath("../..")
+anim_player = NodePath("../../Direction/AnimatedPlayer")
+anim_hammer = NodePath("../../Direction/AnimatedPlayer")
+floor_checker_l = NodePath("../../RayCastFloorL")
+floor_checker_r = NodePath("../../RayCastFloorR")
+
+[node name="Jump" type="Node" parent="StateMachine" node_paths=PackedStringArray("jumping_audio_player", "hammer_sprite", "hammer_collision", "actor", "anim_player", "anim_hammer", "floor_checker_l", "floor_checker_r")]
+script = ExtResource("10_d5ih6")
+jumping_audio_player = NodePath("../../Audio/jump")
+hammer_sprite = NodePath("../../Direction/HammerSprite")
+hammer_collision = NodePath("../../Direction/AnimatedHammer/HammerCollision")
+actor = NodePath("../..")
+anim_player = NodePath("../../Direction/AnimatedPlayer")
+anim_hammer = NodePath("../../Direction/AnimatedHammer")
+floor_checker_l = NodePath("../../RayCastFloorL")
+floor_checker_r = NodePath("../../RayCastFloorR")
+
+[node name="Climb" type="Node" parent="StateMachine" node_paths=PackedStringArray("climbing_audio_player", "ladder_top_checker", "ladder_bottom_checker", "floor_checker", "climb_over_checker", "actor", "anim_player", "anim_hammer")]
+script = ExtResource("11_df8ef")
+climbing_audio_player = NodePath("../../Audio/climb")
+ladder_top_checker = NodePath("../../LadderTopChecker")
+ladder_bottom_checker = NodePath("../../LadderBotChecker")
+floor_checker = NodePath("../../FloorChecker")
+climb_over_checker = NodePath("../../ClimbOverChecker")
+actor = NodePath("../..")
+anim_player = NodePath("../../Direction/AnimatedPlayer")
+anim_hammer = NodePath("../../Direction/AnimatedHammer")
+
+[node name="Hammer" type="Node" parent="StateMachine" node_paths=PackedStringArray("hammer_audio_player", "hammer_timer_1", "hammer_timer_2", "actor", "anim_player", "anim_hammer", "floor_checker_l", "floor_checker_r")]
+script = ExtResource("16_a3862")
+hammer_audio_player = NodePath("../../Audio/hammer")
+hammer_timer_1 = NodePath("../../Timers/HammerTimer1")
+hammer_timer_2 = NodePath("../../Timers/HammerTimer2")
+actor = NodePath("../..")
+anim_player = NodePath("../../Direction/AnimatedPlayer")
+anim_hammer = NodePath("../../Direction/AnimatedHammer")
+floor_checker_l = NodePath("../../RayCastFloorL")
+floor_checker_r = NodePath("../../RayCastFloorR")
+
+[node name="Die" type="Node" parent="StateMachine" node_paths=PackedStringArray("actor", "anim_player", "anim_hammer")]
+script = ExtResource("17_7jkbq")
+actor = NodePath("../..")
+anim_player = NodePath("../../Direction/AnimatedPlayer")
+anim_hammer = NodePath("../../Direction/AnimatedHammer")
+
+[node name="Freeze" type="Node" parent="StateMachine" node_paths=PackedStringArray("actor", "anim_player", "anim_hammer")]
+script = ExtResource("21_g4n67")
+actor = NodePath("../..")
+anim_player = NodePath("../../Direction/AnimatedPlayer")
+anim_hammer = NodePath("../../Direction/AnimatedHammer")
+
+[node name="Fall" type="Node" parent="StateMachine" node_paths=PackedStringArray("actor", "anim_player", "anim_hammer", "floor_checker_l", "floor_checker_r")]
+script = ExtResource("22_10gsx")
+actor = NodePath("../..")
+anim_player = NodePath("../../Direction/AnimatedPlayer")
+anim_hammer = NodePath("../../Direction/AnimatedHammer")
+floor_checker_l = NodePath("../../RayCastFloorL")
+floor_checker_r = NodePath("../../RayCastFloorR")
+
+[node name="Goal" type="Node" parent="StateMachine" node_paths=PackedStringArray("actor", "anim_player", "anim_hammer", "floor_checker_l", "floor_checker_r")]
+script = ExtResource("23_7bxxs")
+actor = NodePath("../..")
+anim_player = NodePath("../../Direction/AnimatedPlayer")
+anim_hammer = NodePath("../../Direction/AnimatedHammer")
+floor_checker_l = NodePath("../../RayCastFloorL")
+floor_checker_r = NodePath("../../RayCastFloorR")
+
+[connection signal="body_entered" from="Direction/AnimatedHammer/HammerCollision" to="StateMachine/Hammer" method="_on_hammer_collision_body_entered"]
+[connection signal="area_entered" from="PlayerHitBox" to="." method="_on_player_hit_box_area_entered"]
+[connection signal="area_entered" from="PlayerHitBox" to="StateMachine/Jump" method="_on_player_hit_box_area_entered"]
+[connection signal="area_exited" from="JumpOverChecker" to="StateMachine/Jump" method="_on_jump_over_checker_area_exited"]
+[connection signal="body_exited" from="JumpOverChecker" to="StateMachine/Jump" method="_on_jump_over_checker_body_exited"]
+[connection signal="timeout" from="Timers/HammerTimer1" to="StateMachine/Hammer" method="_on_hammer_timer_1_timeout"]
+[connection signal="timeout" from="Timers/HammerTimer2" to="StateMachine/Hammer" method="_on_hammer_timer_2_timeout"]

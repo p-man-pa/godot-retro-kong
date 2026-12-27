@@ -1,0 +1,19 @@
+[gd_scene load_steps=4 format=3 uid="uid://c4las4dhlx4rm"]
+
+[ext_resource type="Script" path="res://sprites/Hammer.gd" id="1_skbgd"]
+[ext_resource type="Texture2D" uid="uid://cw73fx607kdjj" path="res://assets/objects/HammerSprite.png" id="2_wixb5"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4jfj0"]
+size = Vector2(21.0827, 26.9362)
+
+[node name="Hammer" type="Area2D" groups=["hammers"]]
+collision_layer = 2048
+script = ExtResource("1_skbgd")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+visible = false
+position = Vector2(0.0216484, 1.56795)
+shape = SubResource("RectangleShape2D_4jfj0")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_wixb5")

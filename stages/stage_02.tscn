@@ -1,0 +1,185 @@
+[gd_scene load_steps=15 format=3 uid="uid://cssq35y7thwb6"]
+
+[ext_resource type="Script" path="res://stages/stage_02.gd" id="1_ikwmg"]
+[ext_resource type="PackedScene" uid="uid://dq3j6o1t167tv" path="res://stages/stage_base.tscn" id="1_yx3t5"]
+[ext_resource type="PackedScene" uid="uid://b6rdotdym0kke" path="res://sprites/Pauline.tscn" id="3_u8k3a"]
+[ext_resource type="TileSet" uid="uid://is6qp0l3m20d" path="res://stages/stage_02.tres" id="3_xo7i4"]
+[ext_resource type="PackedScene" uid="uid://60sande40spo" path="res://sprites/MovingLadder.tscn" id="5_2673h"]
+[ext_resource type="PackedScene" uid="uid://c6wiq2grb3hd1" path="res://sprites/OilBarrel.tscn" id="5_whybq"]
+[ext_resource type="PackedScene" uid="uid://ddsmi0rdavhs1" path="res://sprites/Conveyor.tscn" id="6_r7ard"]
+[ext_resource type="PackedScene" uid="uid://c6bu3alnsujw2" path="res://sprites/ConveyorBelt.tscn" id="6_w7t3t"]
+[ext_resource type="PackedScene" uid="uid://c4las4dhlx4rm" path="res://sprites/Hammer.tscn" id="7_wnmq8"]
+[ext_resource type="PackedScene" uid="uid://ck2kvdj3adaoy" path="res://sprites/Pickup.tscn" id="9_l7hyd"]
+[ext_resource type="PackedScene" uid="uid://j0mw73v4ubwg" path="res://sprites/Kong.tscn" id="10_ral74"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hche6"]
+size = Vector2(18, 765.25)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xbma1"]
+size = Vector2(20, 254.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pqrqo"]
+size = Vector2(1400, 20)
+
+[node name="Stage02" instance=ExtResource("1_yx3t5")]
+script = ExtResource("1_ikwmg")
+
+[node name="PlayerGoal1" parent="SpawnPoints" index="1"]
+position = Vector2(60, 239)
+
+[node name="PlayerGoal2" parent="SpawnPoints" index="2"]
+position = Vector2(612, 239)
+
+[node name="Kong" parent="." index="3" instance=ExtResource("10_ral74")]
+z_index = 1
+position = Vector2(132, 210)
+collision_mask = 16386
+
+[node name="TileMap02" type="TileMap" parent="." index="4"]
+tile_set = ExtResource("3_xo7i4")
+format = 2
+layer_0/name = "Main"
+layer_0/tile_data = PackedInt32Array(2031616, 262144, 0, 2031617, 262144, 0, 2031618, 262144, 0, 2031619, 262144, 0, 2031620, 262144, 0, 2031621, 262144, 0, 2031622, 262144, 0, 2031623, 262144, 0, 2031624, 262144, 0, 2031625, 262144, 0, 2031626, 262144, 0, 2031627, 262144, 0, 2031628, 262144, 0, 2031629, 262144, 0, 2031630, 262144, 0, 2031631, 262144, 0, 2031632, 262144, 0, 2031633, 262144, 0, 2031634, 262144, 0, 2031635, 262144, 0, 2031636, 262144, 0, 2031637, 262144, 0, 2031638, 262144, 0, 2031639, 262144, 0, 2031640, 262144, 0, 2031641, 262144, 0, 2031642, 262144, 0, 2031643, 262144, 0, 1966083, 458752, 65539, 1900547, 458752, 3, 1835011, 458752, 3, 1769475, 458752, 3, 1703937, 327680, 0, 1703938, 327680, 0, 1703939, 327680, 0, 1703940, 327680, 0, 1703941, 327680, 0, 1703942, 327680, 0, 1703943, 327680, 0, 1703944, 327680, 0, 1703945, 327680, 0, 1703946, 327680, 0, 1703947, 327680, 0, 1703948, 327680, 0, 1703949, 327680, 0, 1703950, 327680, 0, 1703951, 327680, 0, 1703952, 327680, 0, 1703953, 327680, 0, 1703954, 327680, 0, 1703955, 327680, 0, 1703956, 327680, 0, 1703957, 327680, 0, 1703958, 327680, 0, 1703959, 327680, 0, 1703960, 327680, 0, 1703961, 327680, 0, 1703962, 327680, 0, 1638408, 458752, 65539, 1966104, 458752, 65539, 1900568, 458752, 3, 1835032, 458752, 3, 1769496, 458752, 3, 1441800, 458752, 3, 1507336, 458752, 3, 1572872, 458752, 3, 1966090, 458752, 65539, 1769482, 458752, 3, 1835018, 458752, 3, 1900554, 458752, 3, 1376257, 262144, 0, 1376258, 262144, 0, 1376259, 262144, 0, 1376260, 262144, 0, 1376261, 262144, 0, 1376264, 262144, 0, 1376265, 262144, 0, 1376266, 262144, 0, 1376267, 262144, 0, 1376268, 262144, 0, 1376269, 262144, 0, 1376270, 262144, 0, 1376271, 262144, 0, 1376272, 262144, 0, 1376273, 262144, 0, 1376274, 262144, 0, 1376282, 262144, 0, 1376281, 262144, 0, 1376280, 262144, 0, 1376279, 262144, 0, 1376278, 262144, 0, 1310723, 458752, 65539, 1310744, 458752, 65539, 1245208, 458752, 3, 1179672, 458752, 3, 1114136, 458752, 3, 1114115, 458752, 3, 1179651, 458752, 3, 1245187, 458752, 3, 1179660, 196608, 3, 1245196, 196608, 3, 1310732, 196608, 3, 1310735, 196608, 3, 1245199, 196608, 3, 1179663, 196608, 3, 1179662, 196608, 3, 1245198, 196608, 3, 1310734, 196608, 3, 1310733, 196608, 3, 1245197, 196608, 3, 1179661, 196608, 3, 1310730, 458752, 65539, 1310737, 458752, 65539, 1245201, 458752, 3, 1179665, 458752, 3, 1114129, 458752, 3, 1114122, 458752, 3, 1179658, 458752, 3, 1245194, 458752, 3, 1048576, 327680, 0, 1048577, 327680, 0, 1048578, 327680, 0, 1048579, 327680, 0, 1048580, 327680, 0, 1048581, 327680, 0, 1048582, 327680, 0, 1048583, 327680, 0, 1048584, 327680, 0, 1048585, 327680, 0, 1048586, 327680, 0, 1048587, 327680, 0, 1048592, 327680, 0, 1048593, 327680, 0, 1048594, 327680, 0, 1048595, 327680, 0, 1048596, 327680, 0, 1048597, 327680, 0, 1048598, 327680, 0, 1048599, 327680, 0, 1048600, 327680, 0, 1048601, 327680, 0, 1048602, 327680, 0, 1048603, 327680, 0, 983042, 458752, 65539, 983065, 458752, 65539, 917529, 458752, 3, 917506, 458752, 3, 720897, 327680, 0, 720898, 327680, 0, 720899, 327680, 0, 720900, 327680, 0, 720901, 327680, 0, 720902, 327680, 0, 720903, 327680, 0, 720904, 327680, 0, 720905, 327680, 0, 720906, 327680, 0, 720907, 327680, 0, 720908, 327680, 0, 720909, 327680, 0, 720910, 327680, 0, 720911, 327680, 0, 720912, 327680, 0, 720913, 327680, 0, 720914, 327680, 0, 720915, 327680, 0, 720916, 327680, 0, 720917, 327680, 0, 720918, 327680, 0, 720919, 327680, 0, 720920, 327680, 0, 720921, 327680, 0, 720922, 327680, 0, 655376, 458752, 3, 589840, 458752, 3, 524304, 458752, 3, 458768, 262144, 0, 458767, 262144, 0, 458766, 262144, 0, 458765, 262144, 0, 458764, 262144, 0, 458763, 262144, 0, 655370, 458752, 3, 589834, 458752, 3, 524298, 458752, 3, 458762, 458752, 3, 393226, 458752, 3, 327690, 458752, 3, 655368, 458752, 3, 589832, 458752, 3, 524296, 458752, 3, 458760, 458752, 3, 393224, 458752, 3, 327688, 458752, 3, 262154, 458752, 3, 262152, 458752, 3, 1638403, 0, 65540, 1638410, 0, 65540, 1638424, 0, 65540, 1310728, 0, 65540, 983064, 0, 65540, 983057, 0, 65540, 983050, 0, 65540, 983043, 0, 65540, 655362, 0, 65540, 655385, 0, 65540, 393232, 0, 65540, 1966097, 458752, 65539, 1638417, 0, 65540, 1900561, 458752, 3, 1835025, 458752, 3, 1769489, 458752, 3, 1572882, 458752, 3, 1507346, 458752, 3, 1441810, 458752, 3, 1638418, 458752, 65539, 1310738, 0, 65540, 1376277, 262144, 0)
+
+[node name="OilBarrel" parent="." index="5" instance=ExtResource("5_whybq")]
+z_index = 4
+position = Vector2(336, 384)
+
+[node name="Pauline" parent="." index="6" instance=ExtResource("3_u8k3a")]
+position = Vector2(288, 132)
+help_color = 4
+
+[node name="MovingLadders" type="Node2D" parent="." index="7"]
+
+[node name="MovingLadderL" parent="MovingLadders" index="0" instance=ExtResource("5_2673h")]
+position = Vector2(60, 312)
+
+[node name="MovingLadderR" parent="MovingLadders" index="1" instance=ExtResource("5_2673h")]
+position = Vector2(612, 312)
+
+[node name="Pickups" type="Node2D" parent="." index="8"]
+z_index = 10
+
+[node name="Hammer1" parent="Pickups" index="0" instance=ExtResource("7_wnmq8")]
+position = Vector2(40, 432)
+
+[node name="Hammer2" parent="Pickups" index="1" instance=ExtResource("7_wnmq8")]
+position = Vector2(326, 549)
+
+[node name="Pickup1" parent="Pickups" index="2" instance=ExtResource("9_l7hyd")]
+position = Vector2(371, 719)
+item_name = "purse"
+location = Vector2(371, 719)
+
+[node name="Pickup2" parent="Pickups" index="3" instance=ExtResource("9_l7hyd")]
+position = Vector2(205, 479)
+location = Vector2(205, 479)
+
+[node name="Pickup3" parent="Pickups" index="4" instance=ExtResource("9_l7hyd")]
+position = Vector2(612, 479)
+item_name = "umbrella"
+location = Vector2(612, 479)
+
+[node name="ConveyorBelts" type="Node2D" parent="." index="9"]
+
+[node name="ConveyorBeltTop" parent="ConveyorBelts" index="0" instance=ExtResource("6_w7t3t")]
+position = Vector2(24, 276)
+collision_layer = 16384
+constant_linear_velocity = Vector2(90, 0)
+tile_length = 26
+extend_left = 0
+extend_right = 0
+
+[node name="ConveyorBeltMidL" parent="ConveyorBelts" index="1" instance=ExtResource("6_w7t3t")]
+position = Vector2(0, 396)
+constant_linear_velocity = Vector2(90, 0)
+tile_length = 12
+extend_right = 1
+
+[node name="ConveyorBeltMidR" parent="ConveyorBelts" index="2" instance=ExtResource("6_w7t3t")]
+position = Vector2(384, 396)
+constant_linear_velocity = Vector2(90, 0)
+play_dir = -1
+tile_length = 12
+extend_left = 1
+
+[node name="ConveyorBeltBot" parent="ConveyorBelts" index="3" instance=ExtResource("6_w7t3t")]
+position = Vector2(24, 636)
+constant_linear_velocity = Vector2(90, 0)
+tile_length = 26
+extend_left = 3
+extend_right = 3
+
+[node name="ConveyorUL" parent="ConveyorBelts" index="4" instance=ExtResource("6_r7ard")]
+position = Vector2(23, 276)
+
+[node name="ConveyorUR" parent="ConveyorBelts" index="5" instance=ExtResource("6_r7ard")]
+position = Vector2(651, 276)
+face_dir = -1
+
+[node name="ConveyorML" parent="ConveyorBelts" index="6" instance=ExtResource("6_r7ard")]
+position = Vector2(298, 396)
+face_dir = -1
+
+[node name="ConveyorMR" parent="ConveyorBelts" index="7" instance=ExtResource("6_r7ard")]
+position = Vector2(374, 396)
+play_dir = -1
+
+[node name="ConveyorLL" parent="ConveyorBelts" index="8" instance=ExtResource("6_r7ard")]
+position = Vector2(23, 636)
+
+[node name="ConveyorLR" parent="ConveyorBelts" index="9" instance=ExtResource("6_r7ard")]
+position = Vector2(651, 636)
+face_dir = -1
+
+[node name="Walls" type="StaticBody2D" parent="." index="10"]
+collision_layer = 64
+collision_mask = 17
+
+[node name="LeftWall" type="CollisionShape2D" parent="Walls" index="0"]
+position = Vector2(-9, 384.25)
+shape = SubResource("RectangleShape2D_hche6")
+
+[node name="RightWall" type="CollisionShape2D" parent="Walls" index="1"]
+position = Vector2(682, 384)
+shape = SubResource("RectangleShape2D_hche6")
+
+[node name="KongWall" type="CollisionShape2D" parent="Walls" index="2"]
+position = Vector2(251, 124.25)
+shape = SubResource("RectangleShape2D_xbma1")
+
+[node name="FallArea" type="StaticBody2D" parent="." index="11" groups=["fallarea"]]
+collision_layer = 65
+collision_mask = 17
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FallArea" index="0"]
+position = Vector2(344, 780)
+shape = SubResource("RectangleShape2D_pqrqo")
+
+[node name="Markers" type="Node2D" parent="." index="12"]
+
+[node name="CementSpawnUL" type="Marker2D" parent="Markers" index="0"]
+position = Vector2(-24, 384)
+
+[node name="CementSpawnUR" type="Marker2D" parent="Markers" index="1"]
+position = Vector2(696, 384)
+
+[node name="CementSpawnLL" type="Marker2D" parent="Markers" index="2"]
+position = Vector2(-24, 624)
+
+[node name="CementSpawnLR" type="Marker2D" parent="Markers" index="3"]
+position = Vector2(696, 624)
+
+[node name="FireBallSpawn" type="Marker2D" parent="Markers" index="4"]
+position = Vector2(336, 386)
+
+[node name="KongSpawn" type="Marker2D" parent="Markers" index="5"]
+position = Vector2(132, 210)
+
+[node name="FireTimer" type="Timer" parent="." index="13"]
+wait_time = 30.0
+
+[node name="CementTimer" type="Timer" parent="." index="14"]
+wait_time = 2.0
+
+[connection signal="timeout" from="CementTimer" to="." method="_on_cement_timer_timeout"]

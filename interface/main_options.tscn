@@ -1,0 +1,124 @@
+[gd_scene load_steps=5 format=3 uid="uid://btkad1tbdxabu"]
+
+[ext_resource type="Script" path="res://interface/main_options.gd" id="1_b7lj5"]
+[ext_resource type="Texture2D" uid="uid://dlroi5biug4hw" path="res://_Assets/Graphics/logo-donkey-kong.png" id="1_gle2v"]
+[ext_resource type="FontFile" uid="uid://lig8qcb0sbwv" path="res://assets/fonts/Gotham Bold Regular.ttf" id="2_gervs"]
+
+[sub_resource type="Theme" id="Theme_k4sc5"]
+default_font = ExtResource("2_gervs")
+default_font_size = 28
+
+[node name="MainOptions" type="Node2D"]
+script = ExtResource("1_b7lj5")
+
+[node name="TitleGraphic" type="Sprite2D" parent="."]
+position = Vector2(339, 123)
+scale = Vector2(0.730052, 0.7625)
+texture = ExtResource("1_gle2v")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="MenuItems" type="Control" parent="CanvasLayer"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 107.0
+offset_top = 280.0
+offset_right = 340.0
+offset_bottom = 558.0
+
+[node name="VBoxContainer1" type="VBoxContainer" parent="CanvasLayer/MenuItems"]
+layout_mode = 0
+offset_right = 180.0
+offset_bottom = 262.0
+theme = SubResource("Theme_k4sc5")
+theme_override_constants/separation = 42
+
+[node name="InfiniteLives" type="Button" parent="CanvasLayer/MenuItems/VBoxContainer1"]
+layout_mode = 2
+focus_neighbor_top = NodePath("../SkipIntro")
+toggle_mode = true
+text = "Infinite Lives: 
+"
+alignment = 0
+
+[node name="StartingLevel" type="Button" parent="CanvasLayer/MenuItems/VBoxContainer1"]
+layout_mode = 2
+toggle_mode = true
+text = "Select Starting Level: "
+alignment = 0
+
+[node name="Invincibility" type="Button" parent="CanvasLayer/MenuItems/VBoxContainer1"]
+layout_mode = 2
+toggle_mode = true
+text = "Invincibility: "
+alignment = 0
+
+[node name="SkipIntro" type="Button" parent="CanvasLayer/MenuItems/VBoxContainer1"]
+layout_mode = 2
+focus_neighbor_bottom = NodePath("../InfiniteLives")
+toggle_mode = true
+text = "Skip Intro Cut Scene: 
+"
+alignment = 0
+
+[node name="FreezeBonusTimer" type="Button" parent="CanvasLayer/MenuItems/VBoxContainer1"]
+layout_mode = 2
+focus_neighbor_bottom = NodePath("../InfiniteLives")
+toggle_mode = true
+text = "Freeze Bonus Timer:
+"
+alignment = 0
+
+[node name="Back" type="Button" parent="CanvasLayer/MenuItems/VBoxContainer1"]
+layout_mode = 2
+focus_neighbor_bottom = NodePath("../InfiniteLives")
+text = "Back To Main Menu
+"
+alignment = 0
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="CanvasLayer/MenuItems"]
+offset_left = 324.0
+offset_top = 4.0
+offset_right = 527.0
+offset_bottom = 342.0
+theme = SubResource("Theme_k4sc5")
+theme_override_constants/separation = 52
+
+[node name="InfiniteLives" type="Label" parent="CanvasLayer/MenuItems/VBoxContainer2"]
+layout_mode = 2
+focus_neighbor_top = NodePath("../SkipIntro")
+text = "OFF
+"
+
+[node name="StartingLevel" type="Label" parent="CanvasLayer/MenuItems/VBoxContainer2"]
+modulate = Color(1, 0, 0, 1)
+layout_mode = 2
+text = "OFF
+"
+
+[node name="Invincibility" type="Label" parent="CanvasLayer/MenuItems/VBoxContainer2"]
+modulate = Color(1, 0, 0, 1)
+layout_mode = 2
+text = "OFF
+"
+
+[node name="SkipIntro" type="Label" parent="CanvasLayer/MenuItems/VBoxContainer2"]
+modulate = Color(1, 0, 0, 1)
+layout_mode = 2
+focus_neighbor_bottom = NodePath("../InfiniteLives")
+text = "OFF
+"
+
+[node name="FreezeBonusTimer" type="Label" parent="CanvasLayer/MenuItems/VBoxContainer2"]
+modulate = Color(1, 0, 0, 1)
+layout_mode = 2
+focus_neighbor_bottom = NodePath("../InfiniteLives")
+text = "OFF
+"
+
+[connection signal="toggled" from="CanvasLayer/MenuItems/VBoxContainer1/InfiniteLives" to="." method="_on_infinite_lives_toggled"]
+[connection signal="toggled" from="CanvasLayer/MenuItems/VBoxContainer1/StartingLevel" to="." method="_on_starting_level_toggled"]
+[connection signal="toggled" from="CanvasLayer/MenuItems/VBoxContainer1/Invincibility" to="." method="_on_invincibility_toggled"]
+[connection signal="toggled" from="CanvasLayer/MenuItems/VBoxContainer1/SkipIntro" to="." method="_on_skip_intro_toggled"]
+[connection signal="toggled" from="CanvasLayer/MenuItems/VBoxContainer1/FreezeBonusTimer" to="." method="_on_freeze_bonus_timer_toggled"]
+[connection signal="pressed" from="CanvasLayer/MenuItems/VBoxContainer1/Back" to="." method="_on_back_pressed"]

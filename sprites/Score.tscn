@@ -1,0 +1,24 @@
+[gd_scene load_steps=5 format=3 uid="uid://bpgpbkmi8ti83"]
+
+[ext_resource type="Script" path="res://sprites/Score.gd" id="1_qwgih"]
+[ext_resource type="FontFile" uid="uid://ste5augcr3l5" path="res://assets/fonts/Connection.otf" id="2_a8trp"]
+[ext_resource type="AudioStream" uid="uid://d1y6um757owqg" path="res://assets/audio/get-item.wav" id="3_0yxp0"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_2f5f6"]
+font = ExtResource("2_a8trp")
+font_size = 28
+
+[node name="Score" type="Node2D"]
+script = ExtResource("1_qwgih")
+
+[node name="Points" type="Label" parent="."]
+offset_right = 40.0
+offset_bottom = 23.0
+text = "0"
+label_settings = SubResource("LabelSettings_2f5f6")
+
+[node name="SoundPickup" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_0yxp0")
+autoplay = true
+
+[connection signal="finished" from="SoundPickup" to="." method="_on_sound_pickup_finished"]

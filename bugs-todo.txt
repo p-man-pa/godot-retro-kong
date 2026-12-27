@@ -1,0 +1,32 @@
+TODO:
+1) when mario jumps, count items (enemys) under him and add the total up when
+he lands. Then display score.
+2) Sometimes the first barrel is not blue???
+3) mario still runs when last rivit run over
+4) mario run animation plays on up and down keys
+	
+Player Bugs:
+------------
+Jump hang time is not long enough - I changed the gravity and jump force up, 
+maybe try changing it all downward instead?
+
+For checking ladder tops, I added a bunch of collision shapes to the 
+stages. But I didn't change how the player detects ladder tops. this
+eventially needs to be converted over like I do for the fireballs.
+
+There is a weird bug on the 1st stage. At the precise point the player drops
+from a girder section to move down those few pixels, if jump is pressed he
+won't jump.
+
+FireBall
+--------
+When going down ladders, sometimes they wiggle back and forth very fast
+
+#==============================================================================
+# Stage 2 - Conveyors To Do:
+# - When mario gets to the top and the ladders move down, it freezes him at
+#   that spot until the ladder comes back up. I need to make sure he is moved
+#   down like the arcade does. 
+# - once in a while the fireball glitches out on the platform under the oil can
+#   and wiggles down to the first conveyor. Not sure why. 
+#==============================================================================

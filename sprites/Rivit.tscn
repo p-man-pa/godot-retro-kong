@@ -1,0 +1,54 @@
+[gd_scene load_steps=8 format=3 uid="uid://dy7qwjrm161iv"]
+
+[ext_resource type="Texture2D" uid="uid://nrxsc6geljl2" path="res://assets/objects/SpriteRivet.png" id="1_5p56w"]
+[ext_resource type="Script" path="res://sprites/Rivit.gd" id="1_6fcfg"]
+[ext_resource type="AudioStream" uid="uid://3gntxy1bdc7t" path="res://_Assets/sounds/get-item.wav" id="3_iorct"]
+[ext_resource type="FontFile" uid="uid://ste5augcr3l5" path="res://assets/fonts/Connection.otf" id="4_sq85k"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3g8kr"]
+size = Vector2(8, 60)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fc0oq"]
+size = Vector2(24, 3)
+
+[sub_resource type="LabelSettings" id="LabelSettings_etehm"]
+line_spacing = 0.0
+font = ExtResource("4_sq85k")
+font_size = 28
+shadow_size = 0
+
+[node name="RivitSprite" type="Area2D"]
+collision_layer = 0
+script = ExtResource("1_6fcfg")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(12, -30)
+shape = SubResource("RectangleShape2D_3g8kr")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+position = Vector2(12, 11)
+texture = ExtResource("1_5p56w")
+offset = Vector2(0, -0.5)
+
+[node name="Ground" type="StaticBody2D" parent="."]
+collision_layer = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground"]
+position = Vector2(12, 1.5)
+shape = SubResource("RectangleShape2D_fc0oq")
+one_way_collision = true
+
+[node name="Score" type="Label" parent="."]
+visible = false
+offset_left = -4.0
+offset_top = 28.0
+offset_right = 36.0
+offset_bottom = 51.0
+text = "100"
+label_settings = SubResource("LabelSettings_etehm")
+
+[node name="GetItem" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_iorct")
+
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]
+[connection signal="finished" from="GetItem" to="." method="_on_get_item_finished"]

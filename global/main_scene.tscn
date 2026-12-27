@@ -1,0 +1,67 @@
+[gd_scene load_steps=3 format=3 uid="uid://b10hnkh4sb3yw"]
+
+[ext_resource type="Script" path="res://global/main_scene.gd" id="1_q35sw"]
+[ext_resource type="PackedScene" uid="uid://cgb4tfxnjhyst" path="res://global/game_root.tscn" id="2_047vm"]
+
+[node name="MainScene" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_q35sw")
+
+[node name="Menu" type="Control" parent="."]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Menu"]
+layout_mode = 0
+offset_left = 580.0
+offset_right = 672.0
+offset_bottom = 206.0
+
+[node name="Next Level" type="Button" parent="Menu/VBoxContainer"]
+layout_mode = 2
+text = "Next Level
+"
+alignment = 2
+
+[node name="Next Stage" type="Button" parent="Menu/VBoxContainer"]
+layout_mode = 2
+text = "Next Stage
+"
+alignment = 2
+
+[node name="Barrels" type="Button" parent="Menu/VBoxContainer"]
+layout_mode = 2
+text = "Barrels
+"
+alignment = 2
+
+[node name="Conveyor" type="Button" parent="Menu/VBoxContainer"]
+layout_mode = 2
+text = "Conveyor
+"
+alignment = 2
+
+[node name="Elevator" type="Button" parent="Menu/VBoxContainer"]
+layout_mode = 2
+text = "Elevator
+"
+alignment = 2
+
+[node name="Rivet" type="Button" parent="Menu/VBoxContainer"]
+layout_mode = 2
+text = "Rivet
+"
+alignment = 2
+
+[node name="GameRoot" parent="." instance=ExtResource("2_047vm")]
+
+[connection signal="pressed" from="Menu/VBoxContainer/Barrels" to="." method="_on_barrels_pressed"]
+[connection signal="pressed" from="Menu/VBoxContainer/Conveyor" to="." method="_on_conveyor_pressed"]
+[connection signal="pressed" from="Menu/VBoxContainer/Elevator" to="." method="_on_elevator_pressed"]
+[connection signal="pressed" from="Menu/VBoxContainer/Rivet" to="." method="_on_rivet_pressed"]

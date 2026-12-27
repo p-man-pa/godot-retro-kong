@@ -1,0 +1,20 @@
+[gd_scene load_steps=4 format=3 uid="uid://8e6p2yeo5hkb"]
+
+[ext_resource type="Script" path="res://sprites/ElevatorPlatform.gd" id="1_no5vp"]
+[ext_resource type="Texture2D" uid="uid://cfv1wxeo4vl4m" path="res://assets/objects/ElevatorPlatform.png" id="2_ssys8"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gvl34"]
+size = Vector2(48, 24)
+
+[node name="ElevatorPlatform" type="Node2D" groups=["freezable"]]
+script = ExtResource("1_no5vp")
+
+[node name="Platform" type="AnimatableBody2D" parent="."]
+collision_layer = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="Platform"]
+texture = ExtResource("2_ssys8")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform"]
+shape = SubResource("RectangleShape2D_gvl34")
+one_way_collision = true

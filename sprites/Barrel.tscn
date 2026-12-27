@@ -1,0 +1,242 @@
+[gd_scene load_steps=30 format=3 uid="uid://bwosmfaitq0l8"]
+
+[ext_resource type="Script" path="res://sprites/Barrel.gd" id="1_sml4x"]
+[ext_resource type="Script" path="res://states/state_machine.gd" id="1_ytvqa"]
+[ext_resource type="Texture2D" uid="uid://dphpcdr2yktr7" path="res://assets/objects/BarrelDrop.png" id="2_i0yxo"]
+[ext_resource type="Script" path="res://states/barrel/BarrelRollState.gd" id="3_30ejq"]
+[ext_resource type="Script" path="res://states/barrel/BarrelDropState.gd" id="3_gv70p"]
+[ext_resource type="Script" path="res://states/barrel/BarrelBounceState.gd" id="3_k6pa2"]
+[ext_resource type="Texture2D" uid="uid://dtvyqybmuph0d" path="res://assets/objects/BarrelRoll.png" id="3_nf8f7"]
+[ext_resource type="Script" path="res://states/barrel/BarrelFallState.gd" id="6_o2rgh"]
+[ext_resource type="Script" path="res://states/barrel/BarrelFreezeState.gd" id="7_0gaph"]
+[ext_resource type="Script" path="res://states/barrel/BarrelTakeLadderState.gd" id="10_ketcm"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_f1hqx"]
+radius = 15.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ugkoo"]
+atlas = ExtResource("2_i0yxo")
+region = Rect2(0, 30, 42, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ij4ej"]
+atlas = ExtResource("2_i0yxo")
+region = Rect2(42, 30, 42, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yr3xr"]
+atlas = ExtResource("2_i0yxo")
+region = Rect2(84, 30, 42, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a6str"]
+atlas = ExtResource("2_i0yxo")
+region = Rect2(126, 30, 42, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_th8j2"]
+atlas = ExtResource("3_nf8f7")
+region = Rect2(0, 30, 36, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i1say"]
+atlas = ExtResource("3_nf8f7")
+region = Rect2(36, 30, 36, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wn6wh"]
+atlas = ExtResource("3_nf8f7")
+region = Rect2(72, 30, 36, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yv11q"]
+atlas = ExtResource("3_nf8f7")
+region = Rect2(108, 30, 36, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vokl8"]
+atlas = ExtResource("2_i0yxo")
+region = Rect2(0, 0, 42, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_egkim"]
+atlas = ExtResource("2_i0yxo")
+region = Rect2(42, 0, 42, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gmno3"]
+atlas = ExtResource("2_i0yxo")
+region = Rect2(84, 0, 42, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pna6m"]
+atlas = ExtResource("2_i0yxo")
+region = Rect2(126, 0, 42, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lf1pn"]
+atlas = ExtResource("3_nf8f7")
+region = Rect2(0, 0, 36, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7fgpi"]
+atlas = ExtResource("3_nf8f7")
+region = Rect2(36, 0, 36, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7et8k"]
+atlas = ExtResource("3_nf8f7")
+region = Rect2(72, 0, 36, 30)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a3h1c"]
+atlas = ExtResource("3_nf8f7")
+region = Rect2(108, 0, 36, 30)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_cqhco"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ugkoo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ij4ej")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yr3xr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a6str")
+}],
+"loop": true,
+"name": &"BlueDrop",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_th8j2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i1say")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wn6wh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yv11q")
+}],
+"loop": true,
+"name": &"BlueRoll",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vokl8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_egkim")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gmno3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pna6m")
+}],
+"loop": true,
+"name": &"NormalDrop",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lf1pn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7fgpi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7et8k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a3h1c")
+}],
+"loop": true,
+"name": &"NormalRoll",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_fwnsv"]
+
+[node name="Barrel" type="CharacterBody2D" groups=["barrel", "enemy", "freezable"]]
+collision_layer = 128
+collision_mask = 2
+script = ExtResource("1_sml4x")
+move_speed = 175.0
+jump_speed = -150.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+visible = false
+shape = SubResource("CircleShape2D_f1hqx")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_cqhco")
+animation = &"NormalRoll"
+frame_progress = 0.776638
+
+[node name="LadderTopChecker" type="RayCast2D" parent="."]
+visible = false
+position = Vector2(0, 12)
+target_position = Vector2(0, 3)
+collision_mask = 256
+
+[node name="LadderBotChecker" type="RayCast2D" parent="."]
+visible = false
+position = Vector2(0, 12)
+target_position = Vector2(0, 3)
+collision_mask = 32
+
+[node name="FloorChecker" type="RayCast2D" parent="."]
+visible = false
+position = Vector2(0, 15)
+target_position = Vector2(0, 3)
+collision_mask = 2
+
+[node name="RayCastFloorR" type="RayCast2D" parent="."]
+position = Vector2(15, 0)
+target_position = Vector2(0, 30)
+collision_mask = 2
+
+[node name="RayCastFloorL" type="RayCast2D" parent="."]
+position = Vector2(-15, 0)
+target_position = Vector2(0, 30)
+collision_mask = 2
+
+[node name="HitBox" type="Area2D" parent="." groups=["enemy"]]
+collision_layer = 144
+collision_mask = 16
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox"]
+shape = SubResource("CircleShape2D_fwnsv")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
+
+[node name="StateMachine" type="Node" parent="." node_paths=PackedStringArray("current_state")]
+script = ExtResource("1_ytvqa")
+current_state = NodePath("Freeze")
+
+[node name="Bounce" type="Node" parent="StateMachine" node_paths=PackedStringArray("actor", "anim_sprite")]
+script = ExtResource("3_k6pa2")
+actor = NodePath("../..")
+anim_sprite = NodePath("../../AnimatedSprite2D")
+
+[node name="Roll" type="Node" parent="StateMachine" node_paths=PackedStringArray("actor", "anim_sprite")]
+script = ExtResource("3_30ejq")
+actor = NodePath("../..")
+anim_sprite = NodePath("../../AnimatedSprite2D")
+
+[node name="Drop" type="Node" parent="StateMachine" node_paths=PackedStringArray("actor", "anim_sprite")]
+script = ExtResource("3_gv70p")
+actor = NodePath("../..")
+anim_sprite = NodePath("../../AnimatedSprite2D")
+
+[node name="Fall" type="Node" parent="StateMachine" node_paths=PackedStringArray("actor", "anim_sprite")]
+script = ExtResource("6_o2rgh")
+actor = NodePath("../..")
+anim_sprite = NodePath("../../AnimatedSprite2D")
+
+[node name="Freeze" type="Node" parent="StateMachine" node_paths=PackedStringArray("actor", "anim_sprite")]
+script = ExtResource("7_0gaph")
+actor = NodePath("../..")
+anim_sprite = NodePath("../../AnimatedSprite2D")
+
+[node name="TakeLadder" type="Node" parent="StateMachine" node_paths=PackedStringArray("actor", "anim_sprite")]
+script = ExtResource("10_ketcm")
+actor = NodePath("../..")
+anim_sprite = NodePath("../../AnimatedSprite2D")
+
+[connection signal="area_entered" from="HitBox" to="." method="_on_area_2d_area_entered"]
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]

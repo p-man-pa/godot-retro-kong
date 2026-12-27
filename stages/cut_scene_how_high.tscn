@@ -1,0 +1,210 @@
+[gd_scene load_steps=8 format=3 uid="uid://dqb3rnebbiqe4"]
+
+[ext_resource type="Script" path="res://stages/cut_scene_how_high.gd" id="1_25mfu"]
+[ext_resource type="PackedScene" uid="uid://d36sg2nmmmnce" path="res://interface/score_area.tscn" id="1_knuwq"]
+[ext_resource type="AudioStream" uid="uid://b26ppm6n6tyya" path="res://assets/audio/how-high.mp3" id="3_3wq81"]
+[ext_resource type="FontFile" uid="uid://pf3kf2hgkxlq" path="res://assets/fonts/Arcade Classic.ttf" id="4_6s3ye"]
+[ext_resource type="Texture2D" uid="uid://dmqqgd325mkky" path="res://assets/characters/kong/KongHowHigh.png" id="5_ifuxl"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_n3on3"]
+font = ExtResource("4_6s3ye")
+font_size = 24
+
+[sub_resource type="LabelSettings" id="LabelSettings_smxu3"]
+font = ExtResource("4_6s3ye")
+font_size = 24
+
+[node name="HowHigh" type="Node2D"]
+script = ExtResource("1_25mfu")
+
+[node name="ScoreArea" parent="." instance=ExtResource("1_knuwq")]
+
+[node name="Audio" type="Node" parent="."]
+
+[node name="HowHigh" type="AudioStreamPlayer" parent="Audio"]
+stream = ExtResource("3_3wq81")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="1" type="Control" parent="CanvasLayer"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 99.0
+offset_top = 620.0
+offset_right = 139.0
+offset_bottom = 696.0
+
+[node name="Label" type="Label" parent="CanvasLayer/1"]
+layout_mode = 2
+offset_left = 33.0
+offset_top = 51.0
+offset_right = 164.0
+offset_bottom = 75.0
+text = "25 M"
+label_settings = SubResource("LabelSettings_n3on3")
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/1"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.0
+anchor_right = 7.829
+offset_left = 127.0
+offset_top = -22.0
+offset_right = -8.16003
+offset_bottom = 74.0
+texture = ExtResource("5_ifuxl")
+
+[node name="2" type="Control" parent="CanvasLayer"]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_left = 99.0
+offset_top = 524.0
+offset_right = 139.0
+offset_bottom = 600.0
+
+[node name="Label" type="Label" parent="CanvasLayer/2"]
+layout_mode = 2
+offset_left = 33.0
+offset_top = 51.0
+offset_right = 164.0
+offset_bottom = 75.0
+text = "50 M"
+label_settings = SubResource("LabelSettings_n3on3")
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/2"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.0
+anchor_right = 7.829
+offset_left = 127.0
+offset_top = -22.0
+offset_right = -8.16003
+offset_bottom = 74.0
+texture = ExtResource("5_ifuxl")
+
+[node name="3" type="Control" parent="CanvasLayer"]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_left = 99.0
+offset_top = 428.0
+offset_right = 139.0
+offset_bottom = 504.0
+
+[node name="Label" type="Label" parent="CanvasLayer/3"]
+layout_mode = 2
+offset_left = 33.0
+offset_top = 51.0
+offset_right = 164.0
+offset_bottom = 75.0
+text = "75 M"
+label_settings = SubResource("LabelSettings_n3on3")
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/3"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.0
+anchor_right = 7.829
+offset_left = 127.0
+offset_top = -22.0
+offset_right = -8.16003
+offset_bottom = 74.0
+texture = ExtResource("5_ifuxl")
+
+[node name="4" type="Control" parent="CanvasLayer"]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_left = 98.0
+offset_top = 332.0
+offset_right = 138.0
+offset_bottom = 408.0
+
+[node name="Label" type="Label" parent="CanvasLayer/4"]
+layout_mode = 2
+offset_left = 10.0
+offset_top = 51.0
+offset_right = 164.0
+offset_bottom = 75.0
+text = "100 M"
+label_settings = SubResource("LabelSettings_n3on3")
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/4"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.0
+anchor_right = 7.829
+offset_left = 127.0
+offset_top = -22.0
+offset_right = -8.16003
+offset_bottom = 74.0
+texture = ExtResource("5_ifuxl")
+
+[node name="5" type="Control" parent="CanvasLayer"]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_left = 98.0
+offset_top = 236.0
+offset_right = 138.0
+offset_bottom = 312.0
+
+[node name="Label" type="Label" parent="CanvasLayer/5"]
+layout_mode = 2
+offset_left = 10.0
+offset_top = 51.0
+offset_right = 164.0
+offset_bottom = 75.0
+text = "125 M"
+label_settings = SubResource("LabelSettings_n3on3")
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/5"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.0
+anchor_right = 7.829
+offset_left = 127.0
+offset_top = -22.0
+offset_right = -8.16003
+offset_bottom = 74.0
+texture = ExtResource("5_ifuxl")
+
+[node name="6" type="Control" parent="CanvasLayer"]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_left = 98.0
+offset_top = 140.0
+offset_right = 138.0
+offset_bottom = 216.0
+
+[node name="Label" type="Label" parent="CanvasLayer/6"]
+layout_mode = 2
+offset_left = 10.0
+offset_top = 51.0
+offset_right = 164.0
+offset_bottom = 75.0
+text = "150 M"
+label_settings = SubResource("LabelSettings_n3on3")
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/6"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.0
+anchor_right = 7.829
+offset_left = 127.0
+offset_top = -22.0
+offset_right = -8.16003
+offset_bottom = 74.0
+texture = ExtResource("5_ifuxl")
+
+[node name="HowHigh" type="Label" parent="CanvasLayer"]
+offset_top = 720.0
+offset_right = 672.0
+offset_bottom = 744.0
+text = "How High Can You Get?"
+label_settings = SubResource("LabelSettings_smxu3")
+horizontal_alignment = 1
+uppercase = true
+metadata/_edit_use_anchors_ = true

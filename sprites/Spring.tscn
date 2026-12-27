@@ -1,0 +1,62 @@
+[gd_scene load_steps=9 format=3 uid="uid://dvk5bnjnpfek3"]
+
+[ext_resource type="Script" path="res://sprites/Spring.gd" id="1_avbru"]
+[ext_resource type="Texture2D" uid="uid://bsif7anf57sin" path="res://assets/objects/Spring1.png" id="1_x7uyj"]
+[ext_resource type="Texture2D" uid="uid://clcu4ugd78tw8" path="res://assets/objects/Spring2.png" id="2_uv8e7"]
+[ext_resource type="AudioStream" uid="uid://ukpvmwqff2vj" path="res://assets/audio/coin.mp3" id="4_ywcla"]
+[ext_resource type="AudioStream" uid="uid://b47vv0ghik6ib" path="res://_Assets/sounds/fall.wav" id="5_p4r0j"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_cyoms"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_x7uyj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_uv8e7")
+}],
+"loop": true,
+"name": &"default",
+"speed": 4.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mx4fk"]
+size = Vector2(8, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dhpds"]
+size = Vector2(15, 15)
+
+[node name="Spring" type="CharacterBody2D" groups=["enemy", "freezable"]]
+collision_layer = 16
+collision_mask = 2
+script = ExtResource("1_avbru")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_cyoms")
+autoplay = "default"
+frame_progress = 0.964998
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 22.5)
+shape = SubResource("RectangleShape2D_mx4fk")
+
+[node name="Hitbox" type="Node2D" parent="."]
+
+[node name="SpringHitbox" type="Area2D" parent="Hitbox" groups=["enemy"]]
+collision_layer = 16
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox/SpringHitbox"]
+position = Vector2(-1.5, 1.5)
+shape = SubResource("RectangleShape2D_dhpds")
+
+[node name="Sounds" type="Node2D" parent="."]
+
+[node name="SpringBounce" type="AudioStreamPlayer2D" parent="Sounds"]
+stream = ExtResource("4_ywcla")
+
+[node name="SpringFall" type="AudioStreamPlayer2D" parent="Sounds"]
+stream = ExtResource("5_p4r0j")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
+
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]

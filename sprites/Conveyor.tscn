@@ -1,0 +1,42 @@
+[gd_scene load_steps=7 format=3 uid="uid://ddsmi0rdavhs1"]
+
+[ext_resource type="Script" path="res://sprites/Conveyor.gd" id="1_soprv"]
+[ext_resource type="Texture2D" uid="uid://cem8alyq20o1m" path="res://assets/objects/Conveyor1.png" id="2_6yc46"]
+[ext_resource type="Texture2D" uid="uid://fuuo74ya7kof" path="res://assets/objects/Conveyor2.png" id="3_u8orb"]
+[ext_resource type="Texture2D" uid="uid://bq0lf5pikrdtv" path="res://assets/objects/Conveyor3.png" id="4_xxcrw"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_vsqms"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_6yc46")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_u8orb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_xxcrw")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_y2g2u"]
+size = Vector2(32, 30)
+
+[node name="Conveyor" type="StaticBody2D" groups=["freezable"]]
+collision_layer = 16
+collision_mask = 0
+script = ExtResource("1_soprv")
+metadata/_edit_group_ = true
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_vsqms")
+autoplay = "default"
+frame = 1
+frame_progress = 0.0229478
+flip_h = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_y2g2u")

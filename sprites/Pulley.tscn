@@ -1,0 +1,20 @@
+[gd_scene load_steps=4 format=3 uid="uid://ci4kvwras5v32"]
+
+[ext_resource type="Script" path="res://sprites/Pulley.gd" id="1_phmxd"]
+[ext_resource type="Texture2D" uid="uid://cypi50ftfedin" path="res://assets/objects/SpritePulleyDown.png" id="2_837ln"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_e3txs"]
+size = Vector2(48, 42)
+
+[node name="Pulley" type="StaticBody2D"]
+collision_layer = 512
+script = ExtResource("1_phmxd")
+dir = null
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_837ln")
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_e3txs")
+metadata/_edit_group_ = true

@@ -1,0 +1,146 @@
+[gd_scene load_steps=10 format=3 uid="uid://cmf5027rgitpt"]
+
+[ext_resource type="PackedScene" uid="uid://dq3j6o1t167tv" path="res://stages/stage_base.tscn" id="1_ehe07"]
+[ext_resource type="Script" path="res://stages/stage_04.gd" id="1_y75t8"]
+[ext_resource type="TileSet" uid="uid://dv5leyqnr6eu8" path="res://stages/stage_04.tres" id="3_2rvmp"]
+[ext_resource type="PackedScene" uid="uid://j0mw73v4ubwg" path="res://sprites/Kong.tscn" id="4_bs8js"]
+[ext_resource type="PackedScene" uid="uid://b6rdotdym0kke" path="res://sprites/Pauline.tscn" id="6_7i82b"]
+[ext_resource type="PackedScene" uid="uid://ck2kvdj3adaoy" path="res://sprites/Pickup.tscn" id="6_yv6d3"]
+[ext_resource type="PackedScene" uid="uid://c4las4dhlx4rm" path="res://sprites/Hammer.tscn" id="8_nkfir"]
+[ext_resource type="PackedScene" uid="uid://dy7qwjrm161iv" path="res://sprites/Rivit.tscn" id="9_skmcr"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_c13k2"]
+size = Vector2(18, 765.25)
+
+[node name="Stage04" instance=ExtResource("1_ehe07")]
+script = ExtResource("1_y75t8")
+
+[node name="PlayerGoal1" parent="SpawnPoints" index="1"]
+position = Vector2(240, 240)
+
+[node name="PlayerGoal2" parent="SpawnPoints" index="2"]
+position = Vector2(432, 240)
+
+[node name="TileMapOuter" type="TileMap" parent="." index="3"]
+tile_set = ExtResource("3_2rvmp")
+format = 2
+layer_0/tile_data = PackedInt32Array(2031616, 393216, 1, 2031617, 393216, 1, 2031618, 393216, 1, 2031619, 393216, 1, 2031620, 393216, 1, 2031621, 393216, 1, 2031622, 393216, 1, 2031623, 393216, 1, 2031624, 393216, 1, 2031625, 393216, 1, 2031626, 393216, 1, 2031627, 393216, 1, 2031628, 393216, 1, 2031629, 393216, 1, 2031630, 393216, 1, 2031631, 393216, 1, 2031632, 393216, 1, 2031633, 393216, 1, 2031634, 393216, 1, 2031635, 393216, 1, 2031636, 393216, 1, 2031637, 393216, 1, 2031638, 393216, 1, 2031639, 393216, 1, 2031640, 393216, 1, 2031641, 393216, 1, 2031642, 393216, 1, 2031643, 393216, 1, 1703937, 393216, 1, 1703938, 393216, 1, 1703939, 393216, 1, 1703940, 393216, 1, 1703941, 393216, 1, 1703942, 393216, 1, 1703962, 393216, 1, 1703961, 393216, 1, 1703960, 393216, 1, 1703959, 393216, 1, 1703958, 393216, 1, 1703957, 393216, 1, 1966081, 458752, 65540, 1966106, 458752, 65540, 1769473, 458752, 4, 1835009, 458752, 4, 1900545, 458752, 4, 1769498, 458752, 4, 1835034, 458752, 4, 1900570, 458752, 4, 1376258, 393216, 1, 1376259, 393216, 1, 1376260, 393216, 1, 1376261, 393216, 1, 1376262, 393216, 1, 1376281, 393216, 1, 1376280, 393216, 1, 1376279, 393216, 1, 1376278, 393216, 1, 1376277, 393216, 1, 1048579, 393216, 1, 1048580, 393216, 1, 1048581, 393216, 1, 1048582, 393216, 1, 1048600, 393216, 1, 1048599, 393216, 1, 1048598, 393216, 1, 1048597, 393216, 1, 720900, 393216, 1, 720901, 393216, 1, 720902, 393216, 1, 720917, 393216, 1, 720918, 393216, 1, 720919, 393216, 1, 1638425, 458752, 65540, 1638402, 458752, 65540, 1310723, 458752, 65540, 983044, 458752, 65540, 983063, 458752, 65540, 1310744, 458752, 65540, 1441794, 458752, 4, 1507330, 458752, 4, 1572866, 458752, 4, 1114115, 458752, 4, 1179651, 458752, 4, 1245187, 458752, 4, 786436, 458752, 4, 851972, 458752, 4, 917508, 458752, 4, 786455, 458752, 4, 851991, 458752, 4, 917527, 458752, 4, 1114136, 458752, 4, 1179672, 458752, 4, 1245208, 458752, 4, 1441817, 458752, 4, 1507353, 458752, 4, 1572889, 458752, 4, 1638401, 0, 65540, 1638426, 0, 65540, 1310745, 0, 65540, 983064, 0, 65540, 655383, 0, 65540, 655364, 0, 65540, 983043, 0, 65540, 1310722, 0, 65540)
+
+[node name="TileMapInner" type="TileMap" parent="." index="4"]
+tile_set = ExtResource("3_2rvmp")
+format = 2
+layer_0/tile_data = PackedInt32Array(1703944, 393216, 1, 1703945, 393216, 1, 1703946, 393216, 1, 1703947, 393216, 1, 1703948, 393216, 1, 1703949, 393216, 1, 1703950, 393216, 1, 1703951, 393216, 1, 1703952, 393216, 1, 1703953, 393216, 1, 1703954, 393216, 1, 1703955, 393216, 1, 1376264, 393216, 1, 1376265, 393216, 1, 1376266, 393216, 1, 1376267, 393216, 1, 1376268, 393216, 1, 1376269, 393216, 1, 1376270, 393216, 1, 1376271, 393216, 1, 1376272, 393216, 1, 1376273, 393216, 1, 1376274, 393216, 1, 1376275, 393216, 1, 1048584, 393216, 1, 1048585, 393216, 1, 1048586, 393216, 1, 1048587, 393216, 1, 1048588, 393216, 1, 1048589, 393216, 1, 1048590, 393216, 1, 1048591, 393216, 1, 1048592, 393216, 1, 1048593, 393216, 1, 1048594, 393216, 1, 1048595, 393216, 1, 720904, 393216, 1, 720905, 393216, 1, 720906, 393216, 1, 720907, 393216, 1, 720908, 393216, 1, 720909, 393216, 1, 720910, 393216, 1, 720911, 393216, 1, 720912, 393216, 1, 720913, 393216, 1, 720914, 393216, 1, 720915, 393216, 1, 393224, 393216, 1, 393223, 393216, 1, 393225, 393216, 1, 393226, 393216, 1, 393227, 393216, 1, 393228, 393216, 1, 393229, 393216, 1, 393230, 393216, 1, 393231, 393216, 1, 393232, 393216, 1, 393233, 393216, 1, 393234, 393216, 1, 393235, 393216, 1, 393236, 393216, 1, 458760, 65536, 4, 524296, 65536, 4, 589832, 65536, 4, 655368, 65536, 65540, 458770, 65536, 4, 524306, 65536, 4, 589842, 65536, 4, 655378, 65536, 4, 458771, 131072, 4, 524307, 131072, 4, 589843, 131072, 4, 655379, 131072, 65540, 458761, 131072, 4, 524297, 131072, 4, 589833, 131072, 4, 655369, 131072, 4, 1966093, 458752, 65540, 1638409, 458752, 65540, 983048, 458752, 65540, 983059, 458752, 65540, 1638418, 458752, 65540, 1310733, 458752, 65540, 1441801, 458752, 4, 1507337, 458752, 4, 1572873, 458752, 4, 1769485, 458752, 4, 1835021, 458752, 4, 1900557, 458752, 4, 1441810, 458752, 4, 1507346, 458752, 4, 1572882, 458752, 4, 1114125, 458752, 4, 1179661, 458752, 4, 1245197, 458752, 4, 786440, 458752, 4, 851976, 458752, 4, 917512, 458752, 4, 786451, 458752, 4, 851987, 458752, 4, 917523, 458752, 4, 1638413, 0, 65540, 1310729, 0, 65540, 1310738, 0, 65540, 983053, 0, 65540)
+
+[node name="TileMapFinish1" type="TileMap" parent="." index="5"]
+visible = false
+tile_set = ExtResource("3_2rvmp")
+format = 2
+layer_0/tile_data = PackedInt32Array(1769480, 393216, 65537, 1835016, 393216, 65537, 1900552, 393216, 65537, 1966088, 393216, 65537, 1769481, 393216, 65537, 1835017, 393216, 65537, 1900553, 393216, 65537, 1966089, 393216, 65537, 1769482, 393216, 65537, 1835018, 393216, 65537, 1900554, 393216, 65537, 1966090, 393216, 65537, 1769483, 393216, 65537, 1835019, 393216, 65537, 1900555, 393216, 65537, 1966091, 393216, 65537, 1769484, 393216, 65537, 1835020, 393216, 65537, 1900556, 393216, 65537, 1966092, 393216, 65537, 1769485, 393216, 65537, 1835021, 393216, 65537, 1900557, 393216, 65537, 1966093, 393216, 65537, 1769486, 393216, 65537, 1835022, 393216, 65537, 1900558, 393216, 65537, 1966094, 393216, 65537, 1769487, 393216, 65537, 1835023, 393216, 65537, 1900559, 393216, 65537, 1966095, 393216, 65537, 1769488, 393216, 65537, 1835024, 393216, 65537, 1900560, 393216, 65537, 1966096, 393216, 65537, 1769489, 393216, 65537, 1835025, 393216, 65537, 1900561, 393216, 65537, 1966097, 393216, 65537, 1769490, 393216, 65537, 1835026, 393216, 65537, 1900562, 393216, 65537, 1966098, 393216, 65537, 1769491, 393216, 65537, 1835027, 393216, 65537, 1900563, 393216, 65537, 1966099, 393216, 65537, 393223, 393216, 1, 393224, 393216, 1, 393225, 393216, 1, 393226, 393216, 1, 393227, 393216, 1, 393228, 393216, 1, 393229, 393216, 1, 393230, 393216, 1, 393231, 393216, 1, 393232, 393216, 1, 393233, 393216, 1, 393234, 393216, 1, 393235, 393216, 1, 393236, 393216, 1, 458760, 65536, 4, 524296, 65536, 4, 589832, 65536, 4, 655368, 65536, 4, 458770, 65536, 4, 524306, 65536, 4, 589842, 65536, 4, 655378, 65536, 4, 458761, 131072, 4, 524297, 131072, 4, 589833, 131072, 4, 655369, 131072, 4, 458771, 131072, 4, 524307, 131072, 4, 589843, 131072, 4, 655379, 131072, 4)
+
+[node name="TileMapFinish2" type="TileMap" parent="." index="6"]
+visible = false
+tile_set = ExtResource("3_2rvmp")
+format = 2
+layer_0/tile_data = PackedInt32Array(1769480, 393216, 65537, 1835016, 393216, 65537, 1900552, 393216, 65537, 1966088, 393216, 65537, 1769481, 393216, 65537, 1835017, 393216, 65537, 1900553, 393216, 65537, 1966089, 393216, 65537, 1769482, 393216, 65537, 1835018, 393216, 65537, 1900554, 393216, 65537, 1966090, 393216, 65537, 1769483, 393216, 65537, 1835019, 393216, 65537, 1900555, 393216, 65537, 1966091, 393216, 65537, 1769484, 393216, 65537, 1835020, 393216, 65537, 1900556, 393216, 65537, 1966092, 393216, 65537, 1769485, 393216, 65537, 1835021, 393216, 65537, 1900557, 393216, 65537, 1966093, 393216, 65537, 1769486, 393216, 65537, 1835022, 393216, 65537, 1900558, 393216, 65537, 1966094, 393216, 65537, 1769487, 393216, 65537, 1835023, 393216, 65537, 1900559, 393216, 65537, 1966095, 393216, 65537, 1769488, 393216, 65537, 1835024, 393216, 65537, 1900560, 393216, 65537, 1966096, 393216, 65537, 1769489, 393216, 65537, 1835025, 393216, 65537, 1900561, 393216, 65537, 1966097, 393216, 65537, 1769490, 393216, 65537, 1835026, 393216, 65537, 1900562, 393216, 65537, 1966098, 393216, 65537, 1769491, 393216, 65537, 1835027, 393216, 65537, 1900563, 393216, 65537, 1966099, 393216, 65537, 720904, 393216, 1, 720905, 393216, 1, 720906, 393216, 1, 720907, 393216, 1, 720908, 393216, 1, 720909, 393216, 1, 720910, 393216, 1, 720911, 393216, 1, 720912, 393216, 1, 720913, 393216, 1, 720914, 393216, 1, 720915, 393216, 1, 720903, 393216, 1, 720916, 393216, 1)
+
+[node name="Walls" type="StaticBody2D" parent="." index="7"]
+collision_layer = 64
+collision_mask = 17
+
+[node name="LeftWall" type="CollisionShape2D" parent="Walls" index="0"]
+position = Vector2(-9, 384.25)
+shape = SubResource("RectangleShape2D_c13k2")
+
+[node name="RightWall" type="CollisionShape2D" parent="Walls" index="1"]
+position = Vector2(682, 384)
+shape = SubResource("RectangleShape2D_c13k2")
+
+[node name="Kong" parent="." index="8" instance=ExtResource("4_bs8js")]
+position = Vector2(335, 211)
+
+[node name="Pauline" parent="." index="9" instance=ExtResource("6_7i82b")]
+z_index = -1
+position = Vector2(335, 108)
+track_player_position = true
+
+[node name="Pickups" type="Node" parent="." index="10"]
+
+[node name="Pickup1" parent="Pickups" index="0" instance=ExtResource("6_yv6d3")]
+position = Vector2(396, 719)
+scale = Vector2(1, 1)
+item_name = "purse"
+location = Vector2(396, 719)
+
+[node name="Pickup2" parent="Pickups" index="1" instance=ExtResource("6_yv6d3")]
+position = Vector2(614, 599)
+scale = Vector2(1, 1)
+location = Vector2(614, 599)
+
+[node name="Pickup3" parent="Pickups" index="2" instance=ExtResource("6_yv6d3")]
+position = Vector2(109, 239)
+scale = Vector2(1, 1)
+item_name = "umbrella"
+location = Vector2(109, 239)
+
+[node name="Hammer1" parent="Pickups" index="3" instance=ExtResource("8_nkfir")]
+position = Vector2(328, 308)
+
+[node name="Hammer2" parent="Pickups" index="4" instance=ExtResource("8_nkfir")]
+position = Vector2(37, 430)
+
+[node name="FireBallSpawns" type="Node" parent="." index="11"]
+
+[node name="FireBallSpawnL1" type="Marker2D" parent="FireBallSpawns" index="0"]
+position = Vector2(12, 720)
+
+[node name="FireBallSpawnL2" type="Marker2D" parent="FireBallSpawns" index="1"]
+position = Vector2(33, 600)
+
+[node name="FireBallSpawnL3" type="Marker2D" parent="FireBallSpawns" index="2"]
+position = Vector2(57, 479)
+
+[node name="FireBallSpawnL4" type="Marker2D" parent="FireBallSpawns" index="3"]
+position = Vector2(81, 360)
+
+[node name="FireBallSpawnR1" type="Marker2D" parent="FireBallSpawns" index="4"]
+position = Vector2(663, 720)
+
+[node name="FireBallSpawnR2" type="Marker2D" parent="FireBallSpawns" index="5"]
+position = Vector2(639, 600)
+
+[node name="FireBallSpawnR3" type="Marker2D" parent="FireBallSpawns" index="6"]
+position = Vector2(615, 480)
+
+[node name="FireBallSpawnR4" type="Marker2D" parent="FireBallSpawns" index="7"]
+position = Vector2(590, 360)
+
+[node name="FireBallTimer" type="Timer" parent="FireBallSpawns" index="8"]
+
+[node name="Rivits" type="Node" parent="." index="12"]
+
+[node name="RivitSprite1" parent="Rivits" index="0" instance=ExtResource("9_skmcr")]
+position = Vector2(168, 624)
+
+[node name="RivitSprite2" parent="Rivits" index="1" instance=ExtResource("9_skmcr")]
+position = Vector2(480, 624)
+
+[node name="RivitSprite3" parent="Rivits" index="2" instance=ExtResource("9_skmcr")]
+position = Vector2(168, 504)
+
+[node name="RivitSprite4" parent="Rivits" index="3" instance=ExtResource("9_skmcr")]
+position = Vector2(480, 504)
+
+[node name="RivitSprite5" parent="Rivits" index="4" instance=ExtResource("9_skmcr")]
+position = Vector2(168, 384)
+
+[node name="RivitSprite6" parent="Rivits" index="5" instance=ExtResource("9_skmcr")]
+position = Vector2(480, 384)
+
+[node name="RivitSprite7" parent="Rivits" index="6" instance=ExtResource("9_skmcr")]
+position = Vector2(168, 264)
+
+[node name="RivitSprite8" parent="Rivits" index="7" instance=ExtResource("9_skmcr")]
+position = Vector2(480, 264)
+
+[connection signal="timeout" from="FireBallSpawns/FireBallTimer" to="." method="_on_fire_ball_timer_timeout"]
+[connection signal="body_exited" from="Rivits/RivitSprite1" to="." method="_on_rivit_sprite_1_body_exited"]
